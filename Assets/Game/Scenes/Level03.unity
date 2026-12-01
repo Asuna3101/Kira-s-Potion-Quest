@@ -162,7 +162,7 @@ MonoBehaviour:
   - {fileID: 662858244}
   seQuedaPulsado: 1
   requiereImpacto: 1
-  velocidadMinimaImpacto: 2.5
+  velocidadMinimaImpacto: 4
   requiereImpactoSuperior: 1
   alineacionMinimaImpacto: 0.65
   permitirImpactoLevitando: 0
@@ -1778,8 +1778,8 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: -0.6322917
-    y: -0.84166664
+    x: -0.5
+    y: -0.5
     width: 2
     height: 2
   near clip plane: 0.3
@@ -2960,7 +2960,7 @@ Transform:
   m_GameObject: {fileID: 962942927}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: -0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: -5.755, y: -2.406, z: 0}
+  m_LocalPosition: {x: -5.755, y: -2.61, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4430,7 +4430,7 @@ Transform:
   m_GameObject: {fileID: 1753025764}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: -0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: -5.653, y: -1.004, z: 0}
+  m_LocalPosition: {x: -5.653, y: -1.53, z: 0}
   m_LocalScale: {x: 0.7, y: 0.7, z: 0.7}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -4470,8 +4470,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.0027846291, y: 0.17718449}
-  m_Size: {x: 1.2617582, y: 0.6271005}
+  m_Offset: {x: 0.01202992, y: 0.16485743}
+  m_Size: {x: 1.4774828, y: 0.6024464}
   m_Direction: 1
 --- !u!212 &1753025767
 SpriteRenderer:

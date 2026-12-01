@@ -1,15 +1,15 @@
 fileFormatVersion: 2
-guid: 177d0f1e57abb264a8d7e15aca034b33
+guid: 3f6c57b9f0b330546894a26cd7387947
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 700734071883827773
-    second: IMG_4436 (1) 1_0
+      213: -2297875762105248914
+    second: MENU-removebg-preview_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
     mipMapMode: 0
-    enableMipMap: 0
+    enableMipMap: 1
     sRGBTexture: 1
     linearTexture: 0
     fadeOut: 0
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -46,9 +46,9 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 240
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: IMG_4436 (1) 1_0
+      name: MENU-removebg-preview_0
       rect:
         serializedVersion: 2
-        x: 557
-        y: 484
-        width: 498
-        height: 241
+        x: 16
+        y: 23
+        width: 645
+        height: 233
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d3a06acfce189b900800000000000000
-      internalID: 700734071883827773
+      spriteID: e639cb54b2e4c10e0800000000000000
+      internalID: -2297875762105248914
       vertices: []
       indices: 
       edges: []
@@ -138,7 +138,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      IMG_4436 (1) 1_0: 700734071883827773
+      MENU-removebg-preview_0: -2297875762105248914
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
