@@ -636,308 +636,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!1 &195045638
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 195045647}
-  - component: {fileID: 195045646}
-  - component: {fileID: 195045645}
-  - component: {fileID: 195045644}
-  - component: {fileID: 195045643}
-  - component: {fileID: 195045642}
-  - component: {fileID: 195045641}
-  - component: {fileID: 195045640}
-  - component: {fileID: 195045639}
-  m_Layer: 0
-  m_Name: --- GAME ---
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &195045639
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 195045638}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a9d3f17c4e5b48d2b6c0e71f9a284d33, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  musica: {fileID: 8300000, guid: 72504df40efb1c041b26ec6a5584bba3, type: 3}
-  volumenMusica: 0.6
-  volumenEfectos: 0.85
-  romper: {fileID: 8300000, guid: 15511c639d713da4baf4f741289f64ae, type: 3}
-  quemar: {fileID: 8300000, guid: 9de9c3de29c833a40b1dc71143bed74f, type: 3}
-  caldero: {fileID: 8300000, guid: c36160f346f0e1248a25a9591e963c9e, type: 3}
-  ganar: {fileID: 8300000, guid: 3679a3818be68fe418ae901763de80dd, type: 3}
-  perder: {fileID: 8300000, guid: 87b8357be1d6c23438b1a9b19ca7add3, type: 3}
-  boton: {fileID: 8300000, guid: 949c805bc996e71418600e18e448533d, type: 3}
-  lanzar: {fileID: 8300000, guid: 220f745b030ab7441964e2d8f562c516, type: 3}
-  empezarNivel: {fileID: 8300000, guid: ea3a0d0a39e5e11488a441bd1a63f97c, type: 3}
-  sonarAlEmpezar: 1
-  fundidoEntrada: 0.6
---- !u!114 &195045640
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 195045638}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9c3e5a71d84b4f62a1072e6b3d905c48, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  intervalo: 0.08
-  intervaloLevitando: 0.04
-  radio: 0.44
-  variacionRadio: 0.12
-  tamano: 0.19
-  duracion: 0.65
-  color: {r: 1, g: 0.93, b: 0.6, a: 1}
-  colorLevitando: {r: 0.7, g: 0.92, b: 1, a: 1}
---- !u!114 &195045641
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 195045638}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4d72ae9c1b5f4e06a8c91d3b27e5f0a4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  libroCerrado: {fileID: 21300000, guid: 25ad6bec390147e42830807f326c5ab1, type: 3}
-  libroAbierto: {fileID: 2241103610462319168, guid: 05c884c1b3eb21f45925f0cb668a3293, type: 3}
-  libroLetras: {fileID: 2241103610462319168, guid: 05c884c1b3eb21f45925f0cb668a3293, type: 3}
-  soloImagenCompleta: 1
-  entradaCartel: 0.35
-  botonMenu: {fileID: 21300000, guid: 3f6c57b9f0b330546894a26cd7387947, type: 3}
-  botonNext: {fileID: 21300000, guid: 6be74e1460dd74c488c9e635281de3a0, type: 3}
-  posicionBotonMenu: {x: 806, y: 604.5}
-  posicionBotonNext: {x: 1481, y: 607.5}
-  anchoBotonesCartel: 496
-  cartelDerrota: {fileID: 2932036982813213105, guid: 3cbf019ad8dbecb4ba97d537edd4c21d, type: 3}
-  pergaminoCerrado: {fileID: -2926040966945750165, guid: ab506e772534ab341b774c452e37602b, type: 3}
-  escalaVictoria: 0.65
-  escalaDerrota: 0.7
-  entradaPergamino: 0.2
-  pausaPergamino: 0.15
-  aperturaPergamino: 0.4
-  altoPergaminoCerrado: 0.85
-  entradaLibroWin: 0.25
-  pausaLibroWin: 0.25
-  aperturaLibroWin: 0.4
-  altoLibroCerradoWin: 0.85
-  anchoLibro: 1400
-  posicion: {x: 0, y: 20}
-  entrada: 0.3
-  pausaCerrado: 0.45
-  apertura: 0.4
-  aparicionLetras: 0.4
-  pie: haz click para continuar
---- !u!114 &195045642
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 195045638}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 393d304f80dc182dc75c7bad73b58b68, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  referenceWidth: 1920
-  referenceHeight: 1080
-  mostrarTitulo: 0
-  spriteBotonMenu: {fileID: 21300000, guid: 3f6c57b9f0b330546894a26cd7387947, type: 3}
-  escenaDelMenu: LevelSelect
-  spriteBotonAyuda: {fileID: 21300000, guid: 46c31c5f350614d13aa0ab7e1715ef6b, type: 3}
-  spriteGuia: {fileID: 3446899826229043174, guid: dc9f2061d3241f543b4f6edd5e23185e, type: 3}
-  alturaGuia: 170
-  spriteLibroCerrado: {fileID: 21300000, guid: 25ad6bec390147e42830807f326c5ab1, type: 3}
-  entradaLibroCerrado: 0.25
-  pausaLibroCerrado: 0.55
-  aperturaLibro: 0.35
-  altoLibroCerrado: 1
-  controlsStartOpen: 0
-  mostrarGuiaAlInicio: 1
-  guiaSoloEnEscena: Level01,Level03,Level04
-  guiaSoloUnaVez: 1
-  pausarMientrasSeLee: 1
-  mostrarDialogosDeKira: 0
-  halfManaMessage: Oh no, solo te queda la mitad de mana!! T.T
-  emptyManaMessage: "Te quedaste sin man\xE1, espera un poco :c"
-  dialogueSeconds: 3.4
---- !u!114 &195045643
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 195045638}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 766d262452a750efaa5209657d3702fd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  minDrag: 0.35
-  maxDrag: 2.5
-  powerPerUnit: 4.2
-  previewDots: 14
-  previewStep: 0.08
-  previewDotSize: 0.15
---- !u!114 &195045644
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 195045638}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1489eee336cb6d17faffd9e4989e1a6f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  levitateKey: 1
-  riseSpeed: 2
-  horizontalSpeed: 3.2
-  horizontalAcceleration: 3
-  horizontalBrake: 0.4
-  riseAcceleration: 3.5
-  bobAmplitude: 0.45
-  bobFrequency: 1.3
-  tiltDegrees: 10
-  tiltSmoothing: 6
-  momentum: 1
-  momentumThrust: 4
-  momentumAirDamping: 0.1
-  clickTolerance: 0.18
-  worldCamera: {fileID: 0}
---- !u!114 &195045645
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 195045638}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cbfd500a5623cd81f0a3162a9c0890e5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  levelLayout: 1
-  buildOnAwake: 0
-  createBackground: 1
-  useArtComposition: 1
-  melanieArt:
-    fondoCueva: {fileID: -2612864455124819932, guid: df134d7f45a672047a3666eacce6bcd1, type: 3}
-    tableroFondo: {fileID: 8462274883908310193, guid: c80efd5bc623eb44e8c332c9298ed749, type: 3}
-    tableroMarco: {fileID: 7909585728941913359, guid: b10d0604d50f13d42927bb04165116cb, type: 3}
-    paredGrande: {fileID: -396741644392594613, guid: d028c41aa44e9764f85dff2141c6d709, type: 3}
-    paredMediana: {fileID: 7423148631968700404, guid: c3032a9a80e645b4e8b20a2d7f83fa35, type: 3}
-    paredPequena: {fileID: -7259912736566094623, guid: 6ec0413ecbbb11149949f22e83971e77, type: 3}
-    vela1: {fileID: 5339118113947545926, guid: bddda0c6bb3b8294f892f19a45139fc8, type: 3}
-    vela2: {fileID: 4644114821656363341, guid: 1d33ea2afff2771468d2e2f3c60f7868, type: 3}
-    corrienteAire: {fileID: 21300000, guid: 74a250df3f87144c08c4970ca72f5e5a, type: 3}
-    corrienteAire2: {fileID: 21300000, guid: 9f7732d60a51f49759f4214c3459ee3c, type: 3}
-    caldero: {fileID: 21300000, guid: 9d24e6b17a3c4f58b1e0852fd6c37a94, type: 3}
-    huevo: {fileID: -2368408383761483995, guid: 424c50462ddcfcd419d909e014aac87e, type: 3}
-    kira: {fileID: 419385432573313890, guid: c62f7eb674716d5448d29cb175532af7, type: 3}
-    kiraVarita: {fileID: 1939931630380301661, guid: 08b789ae5c54a324389620e6119f77c4, type: 3}
-    barraMarco: {fileID: 4945702371464865482, guid: a6fdf0ed43f8140b390e7997e1e3322f, type: 3}
-    barraRelleno: {fileID: -2504844221333570766, guid: 9c148d2afc823457c930eca696045b40, type: 3}
-    caraFeliz: {fileID: -607164113462501269, guid: 1bd96b68463d94f0f8268746fbe054fd, type: 3}
-    caraTriste: {fileID: -967893851632489434, guid: 6e6d56573c48c4ff7b896343eab93ee6, type: 3}
-    caraSinMana: {fileID: -1358149715297496961, guid: 93b0dabc4d3b348a985199fc4b22c696, type: 3}
-  spriteMaterial: {fileID: 2100000, guid: 5d1c7e0a9b3f4c2d8a6e4f10b7c93d25, type: 2}
-  placeholders:
-    wall: {fileID: 21300000, guid: ebad67a8265cf247a97fef674c8a18b1, type: 3}
-    shelf: {fileID: 21300000, guid: ebbd64c2c87ac1877b11ab5091682565, type: 3}
-    gate: {fileID: 21300000, guid: 1531a5f48dac689bbdc24002b265d594, type: 3}
-    spikes: {fileID: 21300000, guid: 582371ca897a303c35236b07c5a73d31, type: 3}
-    fire: {fileID: 21300000, guid: fec910522e32b9ed78f7f1a958cc5ad7, type: 3}
-    airCurrent: {fileID: 21300000, guid: 352f4b03c8df768abfc45307cabb2947, type: 3}
-    portalA: {fileID: 21300000, guid: 698b1178575565f0b1ef2d2b6e7233af, type: 3}
-    portalB: {fileID: 21300000, guid: 26b51534926dc8367530a9a9c0fef290, type: 3}
-    button: {fileID: 21300000, guid: 4ab2d3b92e3fac8fed4f39153027b2f9, type: 3}
-    lever: {fileID: 21300000, guid: 7911b3c0a4261bc429b6f4fc76c7a4f9, type: 3}
-    cauldron: {fileID: 21300000, guid: c54e8349c3ac7fe647e443eae040eee8, type: 3}
-    ingredientEgg: {fileID: 21300000, guid: 533801ddbd8034eaf51f5b03ca98f2a9, type: 3}
-    ingredientMushroom: {fileID: 21300000, guid: bbce22c23ea530e98b5eb25dab2b7572, type: 3}
-    kira: {fileID: 21300000, guid: c150d4e9278799999b84f16bd2f157bf, type: 3}
-    kiraHappy: {fileID: -607164113462501269, guid: 1bd96b68463d94f0f8268746fbe054fd, type: 3}
-    kiraSad: {fileID: -967893851632489434, guid: 6e6d56573c48c4ff7b896343eab93ee6, type: 3}
-    kiraNoMana: {fileID: -1358149715297496961, guid: 93b0dabc4d3b348a985199fc4b22c696, type: 3}
-    selectionRing: {fileID: 21300000, guid: a1be3dfc65c4dc193c7c3831f5543cdc, type: 3}
-    aimDot: {fileID: 21300000, guid: 60dbe6b47869d994dbcabd2aa6de4455, type: 3}
-    background: {fileID: 21300000, guid: 7920443863c71ee020bc814fcd809374, type: 3}
-  art:
-    wall: {fileID: -396741644392594613, guid: d028c41aa44e9764f85dff2141c6d709, type: 3}
-    shelf: {fileID: 0}
-    spikes: {fileID: 21300000, guid: 3f1c7a52b8d94e61a05d2c9e47b813f6, type: 3}
-    fire: {fileID: 4644114821656363341, guid: 1d33ea2afff2771468d2e2f3c60f7868, type: 3}
-    airCurrent: {fileID: 21300000, guid: 9f7732d60a51f49759f4214c3459ee3c, type: 3}
-    portalA: {fileID: 0}
-    portalB: {fileID: 0}
-    button: {fileID: 0}
-    lever: {fileID: 0}
-    gate: {fileID: 0}
-    cauldron: {fileID: 21300000, guid: 9d24e6b17a3c4f58b1e0852fd6c37a94, type: 3}
-    ingredientEgg: {fileID: 1977875402080922389, guid: 7ce0031b5b7e242bca7f1ec271ec8a9a, type: 3}
-    ingredientMushroom: {fileID: -4085098773795274061, guid: c018a039e2e1b4736867fa1c4c9e84d8, type: 3}
-    kira: {fileID: 419385432573313890, guid: c62f7eb674716d5448d29cb175532af7, type: 3}
-    background: {fileID: -2612864455124819932, guid: df134d7f45a672047a3666eacce6bcd1, type: 3}
---- !u!114 &195045646
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 195045638}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9544e3949f0d0b6a5e52717c2b670f0a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxMana: 100
-  manaDrainPerSecond: 28
-  manaRegenPerSecond: 25
-  builder: {fileID: 195045645}
-  reiniciarSoloAlPerder: 1
-  segundosAntesDeReiniciar: 0.6
-  escenaSiguiente: 
-  avanzarSolo: 0
-  segundosParaSiguiente: 4
-  minimoEnPantalla: 0.8
-  pausarAlTerminar: 1
-  enableThrow: 1
---- !u!4 &195045647
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 195045638}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &303685254
 GameObject:
   m_ObjectHideFlags: 0
@@ -2986,6 +2684,308 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 14.246, y: 1}
   m_EdgeRadius: 0
+--- !u!1 &1082385286
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1082385295}
+  - component: {fileID: 1082385294}
+  - component: {fileID: 1082385293}
+  - component: {fileID: 1082385292}
+  - component: {fileID: 1082385291}
+  - component: {fileID: 1082385290}
+  - component: {fileID: 1082385289}
+  - component: {fileID: 1082385288}
+  - component: {fileID: 1082385287}
+  m_Layer: 0
+  m_Name: --- GAME ---
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1082385287
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1082385286}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9d3f17c4e5b48d2b6c0e71f9a284d33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  musica: {fileID: 8300000, guid: 72504df40efb1c041b26ec6a5584bba3, type: 3}
+  volumenMusica: 0.6
+  volumenEfectos: 0.85
+  romper: {fileID: 8300000, guid: 15511c639d713da4baf4f741289f64ae, type: 3}
+  quemar: {fileID: 8300000, guid: 9de9c3de29c833a40b1dc71143bed74f, type: 3}
+  caldero: {fileID: 8300000, guid: c36160f346f0e1248a25a9591e963c9e, type: 3}
+  ganar: {fileID: 8300000, guid: 3679a3818be68fe418ae901763de80dd, type: 3}
+  perder: {fileID: 8300000, guid: 87b8357be1d6c23438b1a9b19ca7add3, type: 3}
+  boton: {fileID: 8300000, guid: 949c805bc996e71418600e18e448533d, type: 3}
+  lanzar: {fileID: 8300000, guid: 220f745b030ab7441964e2d8f562c516, type: 3}
+  empezarNivel: {fileID: 8300000, guid: ea3a0d0a39e5e11488a441bd1a63f97c, type: 3}
+  sonarAlEmpezar: 1
+  fundidoEntrada: 0.6
+--- !u!114 &1082385288
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1082385286}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c3e5a71d84b4f62a1072e6b3d905c48, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  intervalo: 0.08
+  intervaloLevitando: 0.04
+  radio: 0.44
+  variacionRadio: 0.12
+  tamano: 0.19
+  duracion: 0.65
+  color: {r: 1, g: 0.93, b: 0.6, a: 1}
+  colorLevitando: {r: 0.7, g: 0.92, b: 1, a: 1}
+--- !u!114 &1082385289
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1082385286}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d72ae9c1b5f4e06a8c91d3b27e5f0a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  libroCerrado: {fileID: 21300000, guid: 25ad6bec390147e42830807f326c5ab1, type: 3}
+  libroAbierto: {fileID: 2241103610462319168, guid: 05c884c1b3eb21f45925f0cb668a3293, type: 3}
+  libroLetras: {fileID: 0}
+  soloImagenCompleta: 1
+  entradaCartel: 0.35
+  botonMenu: {fileID: 21300000, guid: 3f6c57b9f0b330546894a26cd7387947, type: 3}
+  botonNext: {fileID: 21300000, guid: 6be74e1460dd74c488c9e635281de3a0, type: 3}
+  posicionBotonMenu: {x: 806, y: 604.5}
+  posicionBotonNext: {x: 1481, y: 607.5}
+  anchoBotonesCartel: 496
+  cartelDerrota: {fileID: 2932036982813213105, guid: 3cbf019ad8dbecb4ba97d537edd4c21d, type: 3}
+  pergaminoCerrado: {fileID: -2926040966945750165, guid: ab506e772534ab341b774c452e37602b, type: 3}
+  escalaVictoria: 0.65
+  escalaDerrota: 0.7
+  entradaPergamino: 0.2
+  pausaPergamino: 0.15
+  aperturaPergamino: 0.4
+  altoPergaminoCerrado: 0.85
+  entradaLibroWin: 0.25
+  pausaLibroWin: 0.25
+  aperturaLibroWin: 0.4
+  altoLibroCerradoWin: 0.85
+  anchoLibro: 1400
+  posicion: {x: 0, y: 0}
+  entrada: 0.3
+  pausaCerrado: 0.45
+  apertura: 0.4
+  aparicionLetras: 0.4
+  pie: haz click para continuar
+--- !u!114 &1082385290
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1082385286}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 393d304f80dc182dc75c7bad73b58b68, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  referenceWidth: 1920
+  referenceHeight: 1080
+  mostrarTitulo: 0
+  spriteBotonMenu: {fileID: 21300000, guid: 3f6c57b9f0b330546894a26cd7387947, type: 3}
+  escenaDelMenu: LevelSelect
+  spriteBotonAyuda: {fileID: 21300000, guid: 46c31c5f350614d13aa0ab7e1715ef6b, type: 3}
+  spriteGuia: {fileID: 3446899826229043174, guid: dc9f2061d3241f543b4f6edd5e23185e, type: 3}
+  alturaGuia: 170
+  spriteLibroCerrado: {fileID: 21300000, guid: 25ad6bec390147e42830807f326c5ab1, type: 3}
+  entradaLibroCerrado: 0.25
+  pausaLibroCerrado: 0.55
+  aperturaLibro: 0.35
+  altoLibroCerrado: 1
+  controlsStartOpen: 0
+  mostrarGuiaAlInicio: 0
+  guiaSoloEnEscena: Level01,Level03
+  guiaSoloUnaVez: 1
+  pausarMientrasSeLee: 1
+  mostrarDialogosDeKira: 0
+  halfManaMessage: Oh no, solo te queda la mitad de mana!! T.T
+  emptyManaMessage: "Te quedaste sin man\xE1, espera un poco :c"
+  dialogueSeconds: 3.4
+--- !u!114 &1082385291
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1082385286}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 766d262452a750efaa5209657d3702fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  minDrag: 0.35
+  maxDrag: 2.5
+  powerPerUnit: 4.2
+  previewDots: 14
+  previewStep: 0.08
+  previewDotSize: 0.15
+--- !u!114 &1082385292
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1082385286}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1489eee336cb6d17faffd9e4989e1a6f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  levitateKey: 1
+  riseSpeed: 2
+  horizontalSpeed: 3.2
+  horizontalAcceleration: 3
+  horizontalBrake: 0.4
+  riseAcceleration: 3.5
+  bobAmplitude: 0.45
+  bobFrequency: 1.3
+  tiltDegrees: 10
+  tiltSmoothing: 6
+  momentum: 1
+  momentumThrust: 4
+  momentumAirDamping: 0.1
+  clickTolerance: 0.18
+  worldCamera: {fileID: 0}
+--- !u!114 &1082385293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1082385286}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cbfd500a5623cd81f0a3162a9c0890e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  levelLayout: 1
+  buildOnAwake: 0
+  createBackground: 1
+  useArtComposition: 1
+  melanieArt:
+    fondoCueva: {fileID: -2612864455124819932, guid: df134d7f45a672047a3666eacce6bcd1, type: 3}
+    tableroFondo: {fileID: 8462274883908310193, guid: c80efd5bc623eb44e8c332c9298ed749, type: 3}
+    tableroMarco: {fileID: 7909585728941913359, guid: b10d0604d50f13d42927bb04165116cb, type: 3}
+    paredGrande: {fileID: -396741644392594613, guid: d028c41aa44e9764f85dff2141c6d709, type: 3}
+    paredMediana: {fileID: 7423148631968700404, guid: c3032a9a80e645b4e8b20a2d7f83fa35, type: 3}
+    paredPequena: {fileID: -7259912736566094623, guid: 6ec0413ecbbb11149949f22e83971e77, type: 3}
+    vela1: {fileID: 5339118113947545926, guid: bddda0c6bb3b8294f892f19a45139fc8, type: 3}
+    vela2: {fileID: 4644114821656363341, guid: 1d33ea2afff2771468d2e2f3c60f7868, type: 3}
+    corrienteAire: {fileID: 21300000, guid: 74a250df3f87144c08c4970ca72f5e5a, type: 3}
+    corrienteAire2: {fileID: 21300000, guid: 9f7732d60a51f49759f4214c3459ee3c, type: 3}
+    caldero: {fileID: 21300000, guid: 9d24e6b17a3c4f58b1e0852fd6c37a94, type: 3}
+    huevo: {fileID: -2368408383761483995, guid: 424c50462ddcfcd419d909e014aac87e, type: 3}
+    kira: {fileID: 419385432573313890, guid: c62f7eb674716d5448d29cb175532af7, type: 3}
+    kiraVarita: {fileID: 1939931630380301661, guid: 08b789ae5c54a324389620e6119f77c4, type: 3}
+    barraMarco: {fileID: 4945702371464865482, guid: a6fdf0ed43f8140b390e7997e1e3322f, type: 3}
+    barraRelleno: {fileID: -2504844221333570766, guid: 9c148d2afc823457c930eca696045b40, type: 3}
+    caraFeliz: {fileID: -607164113462501269, guid: 1bd96b68463d94f0f8268746fbe054fd, type: 3}
+    caraTriste: {fileID: -967893851632489434, guid: 6e6d56573c48c4ff7b896343eab93ee6, type: 3}
+    caraSinMana: {fileID: -1358149715297496961, guid: 93b0dabc4d3b348a985199fc4b22c696, type: 3}
+  spriteMaterial: {fileID: 2100000, guid: 5d1c7e0a9b3f4c2d8a6e4f10b7c93d25, type: 2}
+  placeholders:
+    wall: {fileID: 21300000, guid: ebad67a8265cf247a97fef674c8a18b1, type: 3}
+    shelf: {fileID: 21300000, guid: ebbd64c2c87ac1877b11ab5091682565, type: 3}
+    gate: {fileID: 21300000, guid: 1531a5f48dac689bbdc24002b265d594, type: 3}
+    spikes: {fileID: 21300000, guid: 582371ca897a303c35236b07c5a73d31, type: 3}
+    fire: {fileID: 21300000, guid: fec910522e32b9ed78f7f1a958cc5ad7, type: 3}
+    airCurrent: {fileID: 21300000, guid: 352f4b03c8df768abfc45307cabb2947, type: 3}
+    portalA: {fileID: 21300000, guid: 698b1178575565f0b1ef2d2b6e7233af, type: 3}
+    portalB: {fileID: 21300000, guid: 26b51534926dc8367530a9a9c0fef290, type: 3}
+    button: {fileID: 21300000, guid: 4ab2d3b92e3fac8fed4f39153027b2f9, type: 3}
+    lever: {fileID: 21300000, guid: 7911b3c0a4261bc429b6f4fc76c7a4f9, type: 3}
+    cauldron: {fileID: 21300000, guid: c54e8349c3ac7fe647e443eae040eee8, type: 3}
+    ingredientEgg: {fileID: 21300000, guid: 533801ddbd8034eaf51f5b03ca98f2a9, type: 3}
+    ingredientMushroom: {fileID: 21300000, guid: bbce22c23ea530e98b5eb25dab2b7572, type: 3}
+    kira: {fileID: 21300000, guid: c150d4e9278799999b84f16bd2f157bf, type: 3}
+    kiraHappy: {fileID: -607164113462501269, guid: 1bd96b68463d94f0f8268746fbe054fd, type: 3}
+    kiraSad: {fileID: -967893851632489434, guid: 6e6d56573c48c4ff7b896343eab93ee6, type: 3}
+    kiraNoMana: {fileID: -1358149715297496961, guid: 93b0dabc4d3b348a985199fc4b22c696, type: 3}
+    selectionRing: {fileID: 21300000, guid: a1be3dfc65c4dc193c7c3831f5543cdc, type: 3}
+    aimDot: {fileID: 21300000, guid: 60dbe6b47869d994dbcabd2aa6de4455, type: 3}
+    background: {fileID: 21300000, guid: 7920443863c71ee020bc814fcd809374, type: 3}
+  art:
+    wall: {fileID: -396741644392594613, guid: d028c41aa44e9764f85dff2141c6d709, type: 3}
+    shelf: {fileID: 0}
+    spikes: {fileID: 21300000, guid: 3f1c7a52b8d94e61a05d2c9e47b813f6, type: 3}
+    fire: {fileID: 4644114821656363341, guid: 1d33ea2afff2771468d2e2f3c60f7868, type: 3}
+    airCurrent: {fileID: 21300000, guid: 9f7732d60a51f49759f4214c3459ee3c, type: 3}
+    portalA: {fileID: 0}
+    portalB: {fileID: 0}
+    button: {fileID: 0}
+    lever: {fileID: 0}
+    gate: {fileID: 0}
+    cauldron: {fileID: 21300000, guid: 9d24e6b17a3c4f58b1e0852fd6c37a94, type: 3}
+    ingredientEgg: {fileID: 1977875402080922389, guid: 7ce0031b5b7e242bca7f1ec271ec8a9a, type: 3}
+    ingredientMushroom: {fileID: -4085098773795274061, guid: c018a039e2e1b4736867fa1c4c9e84d8, type: 3}
+    kira: {fileID: 419385432573313890, guid: c62f7eb674716d5448d29cb175532af7, type: 3}
+    background: {fileID: -2612864455124819932, guid: df134d7f45a672047a3666eacce6bcd1, type: 3}
+--- !u!114 &1082385294
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1082385286}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9544e3949f0d0b6a5e52717c2b670f0a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxMana: 100
+  manaDrainPerSecond: 28
+  manaRegenPerSecond: 25
+  builder: {fileID: 1082385293}
+  reiniciarSoloAlPerder: 1
+  segundosAntesDeReiniciar: 0.6
+  escenaSiguiente: Level05
+  avanzarSolo: 0
+  segundosParaSiguiente: 4
+  minimoEnPantalla: 0.8
+  pausarAlTerminar: 1
+  enableThrow: 1
+--- !u!4 &1082385295
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1082385286}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1121069956
 GameObject:
   m_ObjectHideFlags: 0
@@ -3015,7 +3015,7 @@ Transform:
   m_GameObject: {fileID: 1121069956}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -5.54, y: -2.74, z: 0}
+  m_LocalPosition: {x: 1.33, y: -2.62, z: 0}
   m_LocalScale: {x: 0.6, y: 0.6, z: 0.6}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -3901,8 +3901,8 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: -0.6322917
-    y: -0.8212963
+    x: -0.5
+    y: -0.5
     width: 2
     height: 2
   near clip plane: 0.3
@@ -5904,8 +5904,8 @@ SceneRoots:
   - {fileID: 1061239754}
   - {fileID: 969309847}
   - {fileID: 1932174338}
-  - {fileID: 195045647}
   - {fileID: 832033846}
   - {fileID: 1800329387}
   - {fileID: 1776946730}
   - {fileID: 1572321665}
+  - {fileID: 1082385295}
