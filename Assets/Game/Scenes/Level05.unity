@@ -1756,7 +1756,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Chocoflan.KiraPotionQuest.WandFollower
   smoothTime: 0.12
   maxDeflection: 70
+  velocidadMaximaGiro: 540
   returnDelay: 0.3
+  seguirLanzamientos: 1
+  velocidadMinimaVuelo: 0.8
+  graciaLanzamiento: 0.2
   idleSwayDegrees: 1.5
   idleSwaySpeed: 1.6
   sparkInterval: 0.1
@@ -5680,8 +5684,8 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: -0.22500001
-    y: -0.59907407
+    x: -0.5
+    y: -0.5
     width: 2
     height: 2
   near clip plane: 0.3
@@ -6398,8 +6402,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   libroCerrado: {fileID: 21300000, guid: 25ad6bec390147e42830807f326c5ab1, type: 3}
-  libroAbierto: {fileID: -566771948524518883, guid: a9d20020d8283104bb57c1bfde4e08fc, type: 3}
-  libroLetras: {fileID: 2241103610462319168, guid: 05c884c1b3eb21f45925f0cb668a3293, type: 3}
+  libroAbierto: {fileID: -6370873685346025611, guid: a5bd6dc9957a37e4eaae645eb686e1da, type: 3}
+  libroLetras: {fileID: -6370873685346025611, guid: a5bd6dc9957a37e4eaae645eb686e1da, type: 3}
   soloImagenCompleta: 1
   entradaCartel: 0.35
   botonMenu: {fileID: 21300000, guid: e5c38a71b04d26f9ac17e3058b249d1c, type: 3}
@@ -6480,6 +6484,9 @@ MonoBehaviour:
   minDrag: 0.35
   maxDrag: 2.5
   powerPerUnit: 4.2
+  sensibilidadArrastre: 2.5
+  manaLanzarMax: 18
+  manaLanzarMin: 6
   previewDots: 14
   previewStep: 0.08
   previewDotSize: 0.15
