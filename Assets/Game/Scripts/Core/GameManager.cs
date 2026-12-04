@@ -225,6 +225,20 @@ namespace Chocoflan.KiraPotionQuest
             return true;
         }
 
+        /// <summary>
+        /// Gasta mana de UNA SOLA VEZ. Si no alcanza no gasta nada y devuelve
+        /// false, a diferencia de TrySpendMana, que va restando lo que puede.
+        /// Para costes puntuales como el lanzamiento hace falta todo o nada:
+        /// si no, con una gota de mana saldria un tiro gratis.
+        /// </summary>
+        public bool GastarDeGolpe(float cantidad)
+        {
+            if (cantidad <= 0f) return true;
+            if (Mana < cantidad) return false;
+            Mana -= cantidad;
+            return true;
+        }
+
         public void RegenMana(float deltaTime)
         {
             Mana = Mathf.Min(maxMana, Mana + manaRegenPerSecond * deltaTime);

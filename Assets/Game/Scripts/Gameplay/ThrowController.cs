@@ -37,6 +37,14 @@ namespace Chocoflan.KiraPotionQuest
         [Range(1f, 5f)]
         public float sensibilidadArrastre = 2.5f;
 
+        [Header("Mana")]
+        [Tooltip("Mana que gasta un lanzamiento a MAXIMA potencia.")]
+        public float manaLanzarMax = 18f;
+
+        [Tooltip("Mana que gasta el lanzamiento mas flojo. Entre uno y otro se " +
+                 "reparte segun lo que se haya estirado.")]
+        public float manaLanzarMin = 6f;
+
         [Header("Proyeccion de trayectoria")]
         public int previewDots = 14;
         public float previewStep = 0.08f;
@@ -174,6 +182,17 @@ namespace Chocoflan.KiraPotionQuest
                 HideDots();
                 if (arrastreReal >= minDrag)
                 {
+                    // Cuesta mana, y cuanto mas fuerte el tiro mas cuesta.
+                    float fuerza = maxDrag > 0.0001f ? Mathf.Clamp01(len / maxDrag) : 1f;
+                    float coste = Mathf.Lerp(manaLanzarMin, manaLanzarMax, fuerza);
+
+                    if (gm != null && !gm.GastarDeGolpe(coste))
+                    {
+                        gm.ShowHint("No queda maná para lanzar.");
+                        m_Aiming = null;
+                        return;
+                    }
+
                     Rigidbody2D rb = m_Aiming.Body;
                     if (rb != null)
                     {
