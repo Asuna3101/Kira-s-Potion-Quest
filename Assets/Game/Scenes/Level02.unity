@@ -202,9 +202,9 @@ MonoBehaviour:
   entradaCartel: 0.35
   botonMenu: {fileID: 21300000, guid: e5c38a71b04d26f9ac17e3058b249d1c, type: 3}
   botonNext: {fileID: 21300000, guid: d7b4e1092f6a45c38e07b2513da9c64f, type: 3}
-  posicionBotonMenu: {x: 806, y: 604.5}
-  posicionBotonNext: {x: 1481, y: 607.5}
-  anchoBotonesCartel: 496
+  posicionBotonMenu: {x: 863, y: 550}
+  posicionBotonNext: {x: 1503, y: 550}
+  anchoBotonesCartel: 580
   cartelDerrota: {fileID: 2932036982813213105, guid: 3cbf019ad8dbecb4ba97d537edd4c21d, type: 3}
   pergaminoCerrado: {fileID: -2926040966945750165, guid: ab506e772534ab341b774c452e37602b, type: 3}
   escalaVictoria: 0.65
@@ -223,7 +223,7 @@ MonoBehaviour:
   pausaCerrado: 0.45
   apertura: 0.4
   aparicionLetras: 0.4
-  pie: haz click para continuar
+  pie: 
 --- !u!114 &960002
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1467,7 +1467,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Chocoflan.KiraPotionQuest.WandFollower
   smoothTime: 0.12
   maxDeflection: 70
+  velocidadMaximaGiro: 540
   returnDelay: 0.3
+  seguirLanzamientos: 1
+  velocidadMinimaVuelo: 0.8
+  graciaLanzamiento: 0.2
   idleSwayDegrees: 1.5
   idleSwaySpeed: 1.6
   sparkInterval: 0.1
@@ -3937,6 +3941,9 @@ MonoBehaviour:
   escenaDelMenu: LevelSelect
   spriteBotonAyuda: {fileID: 21300000, guid: 46c31c5f350614d13aa0ab7e1715ef6b, type: 3}
   spriteGuia: {fileID: 21300000, guid: c58a0e93d27b41f6a9e3704b1d86f2ac, type: 3}
+  paginasGuia: []
+  spriteFlechaSiguiente: {fileID: 0}
+  spriteFlechaAtras: {fileID: 0}
   alturaGuia: 170
   spriteLibroCerrado: {fileID: 21300000, guid: 25ad6bec390147e42830807f326c5ab1, type: 3}
   entradaLibroCerrado: 0.25
@@ -3967,6 +3974,9 @@ MonoBehaviour:
   minDrag: 0.35
   maxDrag: 2.5
   powerPerUnit: 4.2
+  sensibilidadArrastre: 2.5
+  manaLanzarMax: 23
+  manaLanzarMin: 10
   previewDots: 14
   previewStep: 0.08
   previewDotSize: 0.15

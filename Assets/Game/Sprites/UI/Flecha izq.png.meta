@@ -1,0 +1,780 @@
+fileFormatVersion: 2
+guid: 6ebad7a3c8ed4b74e8d34168374ec738
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2513905700038731638
+    second: Flecha izq_0
+  - first:
+      213: -4874295491707029042
+    second: Flecha izq_1
+  - first:
+      213: -47038241262071408
+    second: Flecha izq_2
+  - first:
+      213: -5613441370745782431
+    second: Flecha izq_3
+  - first:
+      213: -5860974624152503670
+    second: Flecha izq_4
+  - first:
+      213: 577445722503026909
+    second: Flecha izq_5
+  - first:
+      213: -8660484572858643902
+    second: Flecha izq_6
+  - first:
+      213: 2815434920910415364
+    second: Flecha izq_7
+  - first:
+      213: 1587260398175926319
+    second: Flecha izq_8
+  - first:
+      213: -6647976823867709893
+    second: Flecha izq_9
+  - first:
+      213: 3266494601846137765
+    second: Flecha izq_10
+  - first:
+      213: 291632732174284203
+    second: Flecha izq_11
+  - first:
+      213: -389279434911214257
+    second: Flecha izq_12
+  - first:
+      213: -8864281344433583862
+    second: Flecha izq_13
+  - first:
+      213: -3081792423482451580
+    second: Flecha izq_14
+  - first:
+      213: 7600343041180721906
+    second: Flecha izq_15
+  - first:
+      213: -7183100395192447340
+    second: Flecha izq_16
+  - first:
+      213: -3682868324965033200
+    second: Flecha izq_17
+  - first:
+      213: -6669197582212058709
+    second: Flecha izq_18
+  - first:
+      213: -6967147971219148402
+    second: Flecha izq_19
+  - first:
+      213: -7546771683450472224
+    second: Flecha izq_20
+  - first:
+      213: 4373421533057289742
+    second: Flecha izq_21
+  - first:
+      213: -5501271992094224819
+    second: Flecha izq_22
+  - first:
+      213: 6618907097172186138
+    second: Flecha izq_23
+  - first:
+      213: 2549247854044629008
+    second: Flecha izq_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 240
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Flecha izq_0
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 984
+        width: 140
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67763a93aef23e220800000000000000
+      internalID: 2513905700038731638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flecha izq_1
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 1004
+        width: 156
+        height: 242
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec9b38e43160b5cb0800000000000000
+      internalID: -4874295491707029042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flecha izq_2
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 1031
+        width: 383
+        height: 203
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09117b208f2e85ff0800000000000000
+      internalID: -47038241262071408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flecha izq_3
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 1132
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16f373980dc0912b0800000000000000
+      internalID: -5613441370745782431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flecha izq_4
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 1160
+        width: 44
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8abfc1d1a2a9aea0800000000000000
+      internalID: -5860974624152503670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flecha izq_5
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 1011
+        width: 339
+        height: 224
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd89cde33df730800800000000000000
+      internalID: 577445722503026909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flecha izq_6
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 1012
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24a820c8a27cfc780800000000000000
+      internalID: -8660484572858643902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flecha izq_7
+      rect:
+        serializedVersion: 2
+        x: 894
+        y: 1164
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 406681dc42f621720800000000000000
+      internalID: 2815434920910415364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flecha izq_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1233
+        height: 991
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2832572ce4170610800000000000000
+      internalID: 1587260398175926319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flecha izq_9
+      rect:
+        serializedVersion: 2
+        x: 1077
+        y: 986
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b36e55a1d44adb3a0800000000000000
+      internalID: -6647976823867709893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flecha izq_10
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 953
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a325c3a88be45d20800000000000000
+      internalID: 3266494601846137765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flecha izq_11
+      rect:
+        serializedVersion: 2
+        x: 1132
+        y: 955
+        width: 19
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba5ff1ebc661c0400800000000000000
+      internalID: 291632732174284203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flecha izq_12
+      rect:
+        serializedVersion: 2
+        x: 1145
+        y: 933
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4590cb9a60099af0800000000000000
+      internalID: -389279434911214257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flecha izq_13
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 513
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a090aeb051fbbf480800000000000000
+      internalID: -8864281344433583862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flecha izq_14
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 471
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48996de6e164b35d0800000000000000
+      internalID: -3081792423482451580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flecha izq_15
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 401
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f260b44ab7d97960800000000000000
+      internalID: 7600343041180721906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flecha izq_16
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 367
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49e069e8f30805c90800000000000000
+      internalID: -7183100395192447340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flecha izq_17
+      rect:
+        serializedVersion: 2
+        x: 1071
+        y: 357
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01bdbe765c2d3ecc0800000000000000
+      internalID: -3682868324965033200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flecha izq_18
+      rect:
+        serializedVersion: 2
+        x: 1075
+        y: 345
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba13b5742204273a0800000000000000
+      internalID: -6669197582212058709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flecha izq_19
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 178
+        width: 13
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8136ed65d7bf4f90800000000000000
+      internalID: -6967147971219148402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flecha izq_20
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 198
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e835fe632b744790800000000000000
+      internalID: -7546771683450472224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flecha izq_21
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 199
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0e8ce286b381bc30800000000000000
+      internalID: 4373421533057289742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flecha izq_22
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 143
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4e0b6a254e87a3b0800000000000000
+      internalID: -5501271992094224819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flecha izq_23
+      rect:
+        serializedVersion: 2
+        x: 910
+        y: 114
+        width: 20
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a149248bfe41bdb50800000000000000
+      internalID: 6618907097172186138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flecha izq_24
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 87
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 018c1c0ba6fb06320800000000000000
+      internalID: 2549247854044629008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Flecha izq_0: 2513905700038731638
+      Flecha izq_1: -4874295491707029042
+      Flecha izq_10: 3266494601846137765
+      Flecha izq_11: 291632732174284203
+      Flecha izq_12: -389279434911214257
+      Flecha izq_13: -8864281344433583862
+      Flecha izq_14: -3081792423482451580
+      Flecha izq_15: 7600343041180721906
+      Flecha izq_16: -7183100395192447340
+      Flecha izq_17: -3682868324965033200
+      Flecha izq_18: -6669197582212058709
+      Flecha izq_19: -6967147971219148402
+      Flecha izq_2: -47038241262071408
+      Flecha izq_20: -7546771683450472224
+      Flecha izq_21: 4373421533057289742
+      Flecha izq_22: -5501271992094224819
+      Flecha izq_23: 6618907097172186138
+      Flecha izq_24: 2549247854044629008
+      Flecha izq_3: -5613441370745782431
+      Flecha izq_4: -5860974624152503670
+      Flecha izq_5: 577445722503026909
+      Flecha izq_6: -8660484572858643902
+      Flecha izq_7: 2815434920910415364
+      Flecha izq_8: 1587260398175926319
+      Flecha izq_9: -6647976823867709893
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

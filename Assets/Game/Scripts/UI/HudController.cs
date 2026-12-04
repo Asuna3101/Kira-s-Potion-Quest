@@ -53,6 +53,19 @@ namespace Chocoflan.KiraPotionQuest
         [Tooltip("Flecha para volver a la anterior. Vacio = un boton de texto '<'.")]
         public Sprite spriteFlechaAtras;
 
+        [Header("Personalizar flechas de la guia")]
+        [Tooltip("Posicion de la flecha izquierda respecto al centro del libro. X hacia la derecha; Y hacia arriba.")]
+        public Vector2 posicionFlechaIzquierda = new Vector2(-80f, -90f);
+
+        [Tooltip("Posicion de la flecha derecha respecto al centro del libro. X hacia la derecha; Y hacia arriba.")]
+        public Vector2 posicionFlechaDerecha = new Vector2(80f, -90f);
+
+        [Tooltip("Tamano de la flecha izquierda: X = ancho, Y = alto (unidades de la interfaz de referencia).")]
+        public Vector2 tamanoFlechaIzquierda = new Vector2(26f, 26f);
+
+        [Tooltip("Tamano de la flecha derecha: X = ancho, Y = alto (unidades de la interfaz de referencia).")]
+        public Vector2 tamanoFlechaDerecha = new Vector2(26f, 26f);
+
         [Tooltip("Alto del libro en pantalla (el alto total del HUD es 270). Mas chico = mas nitido; " +
                  "mas grande = se ve mas pixeleado. Prueba entre 150 y 230.")]
         [Range(100f, 260f)] public float alturaGuia = 170f;
@@ -147,15 +160,6 @@ namespace Chocoflan.KiraPotionQuest
         RectTransform m_FlechaAtras;
         int m_PaginaGuia;
 
-        // menu de pausa (ESC)
-        GameObject m_PauseRoot;
-        RectTransform m_PauseBox;
-        RectTransform[] m_PauseButtons;
-        Text[] m_PauseLabels;
-        bool m_PauseOpen;
-        bool m_PausePaused;
-        float m_PauseOpenTime;
-
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics() { s_GuideSeen.Clear(); }
 
@@ -213,7 +217,7 @@ namespace Chocoflan.KiraPotionQuest
         {
             KiraIntro.Terminada -= OnKiraIntroTerminada;
             // No dejar el juego en pausa si se recarga la escena con la guia abierta.
-            if (m_GuidePaused || m_PausePaused) Time.timeScale = 1f;
+            if (m_GuidePaused) Time.timeScale = 1f;
             if (m_Game == null) return;
             m_Game.StateChanged -= OnStateChanged;
             m_Game.HintChanged -= OnHint;
@@ -243,7 +247,6 @@ namespace Chocoflan.KiraPotionQuest
             }
 
             HandleGuide();
-            HandlePause();
             HandleHelpButton();
             HandleMenuButton();
             UpdateKiraDialogue();
@@ -254,7 +257,7 @@ namespace Chocoflan.KiraPotionQuest
 
         /// <summary>
         /// Boton MENU (arriba a la derecha) y atajo con Escape. Vuelve a la pantalla
-        /// de titulo desde cualquier nivel.
+        /// de seleccion de niveles desde cualquier nivel.
         /// </summary>
         void HandleMenuButton()
         {
@@ -262,13 +265,10 @@ namespace Chocoflan.KiraPotionQuest
             if (kb != null && kb.escapeKey.wasPressedThisFrame)
             {
                 if (m_GuideOpen) { CloseGuide(); return; }
-                if (m_PauseOpen) { ClosePause(); return; }
-                // Jugando: ESC abre la pausa. Si el nivel ya termino, vuelve al menu como antes.
-                if (m_Game != null && m_Game.State == LevelState.Playing) { OpenPause(); return; }
                 VolverAlMenu();
                 return;
             }
-            if (m_GuideOpen || m_PauseOpen) return;
+            if (m_GuideOpen) return;
 
             if (m_MenuRect == null) return;
 
@@ -327,7 +327,7 @@ namespace Chocoflan.KiraPotionQuest
 
             var mouse = Mouse.current;
             if (mouse != null && mouse.leftButton.wasPressedThisFrame &&
-                m_GuideClosedFrame != Time.frameCount && !m_PauseOpen &&
+                m_GuideClosedFrame != Time.frameCount &&
                 RectTransformUtility.RectangleContainsScreenPoint(m_HelpRect, mouse.position.ReadValue(), null))
             {
                 m_HelpClickTime = Time.unscaledTime;
@@ -353,88 +353,6 @@ namespace Chocoflan.KiraPotionQuest
                 // el brillo de codigo se queda muy suave para no duplicarlo.
                 alpha = (alpha + salto * 0.15f) * m_BrilloAyudaMax;
                 m_HelpGlow.color = new Color(1f, 0.82f, 0.28f, Mathf.Clamp01(alpha));
-            }
-        }
-
-        // ---------------- menu de pausa (ESC) ---------------------------------
-
-        const int PauseContinue = 0, PauseGuide = 1, PauseRestart = 2, PauseMenu = 3;
-
-        void OpenPause()
-        {
-            if (m_PauseRoot == null || m_PauseOpen) return;
-            m_PauseOpen = true;
-            m_PauseOpenTime = Time.unscaledTime;
-            m_PauseRoot.SetActive(true);
-            if (m_PauseBox != null) m_PauseBox.localScale = new Vector3(0.85f, 0.85f, 1f);
-
-            if (Time.timeScale > 0f)
-            {
-                Time.timeScale = 0f;
-                m_PausePaused = true;
-            }
-        }
-
-        void ClosePause()
-        {
-            if (!m_PauseOpen) return;
-            m_PauseOpen = false;
-            if (m_PauseRoot != null) m_PauseRoot.SetActive(false);
-            if (m_PausePaused)
-            {
-                m_PausePaused = false;
-                Time.timeScale = 1f;
-            }
-        }
-
-        void HandlePause()
-        {
-            if (!m_PauseOpen) return;
-
-            float t = Mathf.Clamp01((Time.unscaledTime - m_PauseOpenTime) / 0.2f);
-            if (m_PauseBox != null)
-            {
-                float sc = Mathf.LerpUnclamped(0.85f, 1f, EaseOutBack(t));
-                m_PauseBox.localScale = new Vector3(sc, sc, 1f);
-            }
-
-            var mouse = Mouse.current;
-            if (mouse == null || m_PauseButtons == null) return;
-
-            Vector2 pos = mouse.position.ReadValue();
-            for (int i = 0; i < m_PauseButtons.Length; i++)
-            {
-                bool encima = RectTransformUtility.RectangleContainsScreenPoint(m_PauseButtons[i], pos, null);
-                m_PauseLabels[i].color = encima ? Color.white : new Color(0.25f, 0.12f, 0.35f, 1f);
-
-                if (encima && mouse.leftButton.wasPressedThisFrame &&
-                    Time.unscaledTime - m_PauseOpenTime > 0.15f)
-                {
-                    PressPauseButton(i);
-                    return;
-                }
-            }
-        }
-
-        void PressPauseButton(int index)
-        {
-            switch (index)
-            {
-                case PauseContinue:
-                    ClosePause();
-                    break;
-                case PauseGuide:
-                    ClosePause();
-                    OpenGuide();
-                    break;
-                case PauseRestart:
-                    ClosePause();
-                    if (m_Game != null) m_Game.RestartLevel();
-                    break;
-                case PauseMenu:
-                    ClosePause();
-                    VolverAlMenu();
-                    break;
             }
         }
 
@@ -488,16 +406,23 @@ namespace Chocoflan.KiraPotionQuest
         void CrearFlechasGuia(RectTransform libro, float ancho, float alto,
                               Font font, System.Func<float, int> Sz, System.Func<float, float, Vector2> V)
         {
-            // Van DEBAJO del libro, no a los lados: el arte de "siguiente" es un
-            // boton ancho y pegado al costado se saldria de la pantalla.
-            float lado = Mathf.Min(alto * 0.17f, 26f);
-            float y = -(alto * 0.5f) - lado * 0.85f;
-            float x = ancho * 0.26f;
-
+            // Los valores se configuran desde el Inspector del HudController.
+            // Posiciones relativas al centro del libro; valores en el espacio logico del HUD.
+            // Se conserva el metodo de creacion y la logica existente de navegacion.
             m_FlechaAtras = CrearFlechaGuia(libro, "Guia_Atras", spriteFlechaAtras, "<",
-                                            new Vector2(-x, y), lado, font, Sz, V);
+                                            posicionFlechaIzquierda, tamanoFlechaIzquierda.y,
+                                            font, Sz, V);
             m_FlechaSig = CrearFlechaGuia(libro, "Guia_Siguiente", spriteFlechaSiguiente, ">",
-                                          new Vector2(x, y), lado, font, Sz, V);
+                                          posicionFlechaDerecha, tamanoFlechaDerecha.y,
+                                          font, Sz, V);
+
+            // Se aplica el ancho y alto independientemente, incluso si el sprite
+            // tiene otra relacion de aspecto. Image.preserveAspect sigue activo,
+            // asi que la imagen no se deforma dentro de su rectangulo.
+            m_FlechaAtras.sizeDelta = V(Mathf.Max(1f, tamanoFlechaIzquierda.x),
+                                          Mathf.Max(1f, tamanoFlechaIzquierda.y));
+            m_FlechaSig.sizeDelta = V(Mathf.Max(1f, tamanoFlechaDerecha.x),
+                                        Mathf.Max(1f, tamanoFlechaDerecha.y));
         }
 
         RectTransform CrearFlechaGuia(RectTransform libro, string nombre, Sprite arte, string signo,
@@ -555,10 +480,19 @@ namespace Chocoflan.KiraPotionQuest
             if (m_FlechaSig != null)
                 m_FlechaSig.gameObject.SetActive(hayVarias && m_PaginaGuia < pags.Length - 1);
 
-            if (m_GuideHint != null)
-                m_GuideHint.text = (hayVarias && m_PaginaGuia < pags.Length - 1)
-                    ? "usa las flechas para ver mas  ·  click fuera para cerrar"
-                    : "ENTER, ESPACIO o click para continuar";
+if (m_GuideHint != null)
+{
+    m_GuideHint.text = (hayVarias && m_PaginaGuia < pags.Length - 1)
+        ? ""
+        : "ENTER, ESPACIO o click para continuar";
+
+    // Modificar la altura del texto
+    RectTransform rect = m_GuideHint.rectTransform;
+    rect.anchoredPosition = new Vector2(
+        rect.anchoredPosition.x, 
+        140f
+    );
+}
         }
 
         /// <summary>True si el click cayo en una flecha; entonces pasa pagina en vez de cerrar.</summary>
@@ -1137,69 +1071,6 @@ namespace Chocoflan.KiraPotionQuest
             }
 
             m_GuideRoot.SetActive(false);
-
-            // --- menu de pausa (ESC): Continuar, Como jugar, Reiniciar, Menu de niveles
-            m_PauseRoot = new GameObject("Menu_Pausa");
-            m_PauseRoot.transform.SetParent(canvasGo.transform, false);
-            var pauseRt = m_PauseRoot.AddComponent<RectTransform>();
-            pauseRt.anchorMin = Vector2.zero;
-            pauseRt.anchorMax = Vector2.one;
-            pauseRt.offsetMin = Vector2.zero;
-            pauseRt.offsetMax = Vector2.zero;
-            var pauseDim = m_PauseRoot.AddComponent<Image>();
-            pauseDim.color = new Color(0.02f, 0.01f, 0.06f, 0.68f);
-            pauseDim.raycastTarget = false;
-
-            var pauseBorder = MakeImage(m_PauseRoot.transform, "Pausa_Borde",
-                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, V(176f, 152f));
-            pauseBorder.sprite = FxSprites.RoundedBox;
-            pauseBorder.type = Image.Type.Sliced;
-            pauseBorder.color = new Color(1f, 0.82f, 0.35f, 1f);
-            m_PauseBox = pauseBorder.rectTransform;
-
-            var pausePanel = MakeImage(pauseBorder.transform, "Pausa_Panel",
-                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, V(172f, 148f));
-            pausePanel.sprite = FxSprites.RoundedBox;
-            pausePanel.type = Image.Type.Sliced;
-            pausePanel.color = new Color(0.1f, 0.05f, 0.2f, 0.98f);
-
-            var pauseTitle = MakeText(pausePanel.transform, "Pausa_Titulo", font, Sz(16), TextAnchor.MiddleCenter,
-                new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), V(0f, -8f), V(150f, 20f));
-            pauseTitle.text = "PAUSA";
-            pauseTitle.fontStyle = FontStyle.Bold;
-            pauseTitle.color = new Color(1f, 0.9f, 0.5f, 1f);
-
-            string[] pauseNames =
-            {
-                "Continuar", "\u00bfC\u00f3mo se juega?", "Reiniciar nivel", "Men\u00fa de niveles"
-            };
-            m_PauseButtons = new RectTransform[pauseNames.Length];
-            m_PauseLabels = new Text[pauseNames.Length];
-            for (int i = 0; i < pauseNames.Length; i++)
-            {
-                var btn = MakeImage(pausePanel.transform, "Pausa_Boton_" + i,
-                    new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), V(0f, -34f - i * 25f), V(130f, 21f));
-                btn.sprite = FxSprites.RoundedBox;
-                btn.type = Image.Type.Sliced;
-                btn.color = new Color(1f, 0.82f, 0.35f, 1f);
-                m_PauseButtons[i] = btn.rectTransform;
-
-                var label = MakeText(btn.transform, "Pausa_Boton_Txt", font, Sz(10), TextAnchor.MiddleCenter,
-                    new Vector2(0f, 0f), new Vector2(1f, 1f), Vector2.zero, Vector2.zero);
-                label.rectTransform.offsetMin = Vector2.zero;
-                label.rectTransform.offsetMax = Vector2.zero;
-                label.text = pauseNames[i];
-                label.fontStyle = FontStyle.Bold;
-                label.color = new Color(0.25f, 0.12f, 0.35f, 1f);
-                m_PauseLabels[i] = label;
-            }
-
-            var pauseHint = MakeText(pausePanel.transform, "Pausa_Pista", font, Sz(8), TextAnchor.MiddleCenter,
-                new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), V(0f, 3f), V(150f, 10f));
-            pauseHint.text = "ESC para volver";
-            pauseHint.color = new Color(0.8f, 0.75f, 0.95f, 0.9f);
-
-            m_PauseRoot.SetActive(false);
 
             // --- panel de resultado
             m_ResultPanel = MakeImage(canvasGo.transform, "Panel_Resultado",
