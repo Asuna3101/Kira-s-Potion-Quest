@@ -40,6 +40,19 @@ namespace Chocoflan.KiraPotionQuest
                  "Si esta asignada, reemplaza al panel de texto de 'Como se juega'. Vacio = panel de texto.")]
         public Sprite spriteGuia;
 
+        [Tooltip("Paginas de la guia, en orden. Si hay mas de una aparecen flechas " +
+                 "para pasar entre ellas.\n\n" +
+                 "Niveles 1 y 2: solo Guia_libro (levitar y lanzar).\n" +
+                 "Niveles 3 en adelante: ademas Guia_libro2 (botones y portales).\n\n" +
+                 "Vacio = se usa la imagen de arriba como pagina unica.")]
+        public Sprite[] paginasGuia;
+
+        [Tooltip("Flecha para ir a la pagina siguiente. Vacio = un boton de texto '>'.")]
+        public Sprite spriteFlechaSiguiente;
+
+        [Tooltip("Flecha para volver a la anterior. Vacio = un boton de texto '<'.")]
+        public Sprite spriteFlechaAtras;
+
         [Tooltip("Alto del libro en pantalla (el alto total del HUD es 270). Mas chico = mas nitido; " +
                  "mas grande = se ve mas pixeleado. Prueba entre 150 y 230.")]
         [Range(100f, 260f)] public float alturaGuia = 170f;
@@ -129,6 +142,10 @@ namespace Chocoflan.KiraPotionQuest
         CanvasGroup m_GuideClosedGroup;
         CanvasGroup m_GuideOpenGroup;
         Text m_GuideHint;
+        Image m_GuidePagina;          // la imagen del libro, para cambiarle el sprite
+        RectTransform m_FlechaSig;
+        RectTransform m_FlechaAtras;
+        int m_PaginaGuia;
 
         // menu de pausa (ESC)
         GameObject m_PauseRoot;
@@ -432,6 +449,8 @@ namespace Chocoflan.KiraPotionQuest
             s_GuideSeen.Add(SceneManager.GetActiveScene().name);
             m_GuideOpenTime = Time.unscaledTime;
             m_GuideRoot.SetActive(true);
+            m_PaginaGuia = 0;            // siempre se abre por la primera
+            MostrarPaginaGuia();
             if (m_GuideBox != null) m_GuideBox.localScale = new Vector3(0.85f, 0.85f, 1f);
             if (m_GuideClosedRect != null) AplicarGuiaCerradoAbierto(0f);
 
@@ -454,6 +473,114 @@ namespace Chocoflan.KiraPotionQuest
                 m_GuidePaused = false;
                 Time.timeScale = 1f;
             }
+        }
+
+        /// <summary>Las paginas de la guia. Si la lista esta vacia, la imagen suelta.</summary>
+        Sprite[] PaginasGuia =>
+            (paginasGuia != null && paginasGuia.Length > 0)
+                ? paginasGuia
+                : (spriteGuia != null ? new[] { spriteGuia } : System.Array.Empty<Sprite>());
+
+        /// <summary>
+        /// Crea las flechas de pasar pagina, pegadas a los lados del libro.
+        /// Solo se usan si hay mas de una pagina; si no, quedan escondidas.
+        /// </summary>
+        void CrearFlechasGuia(RectTransform libro, float ancho, float alto,
+                              Font font, System.Func<float, int> Sz, System.Func<float, float, Vector2> V)
+        {
+            // Van DEBAJO del libro, no a los lados: el arte de "siguiente" es un
+            // boton ancho y pegado al costado se saldria de la pantalla.
+            float lado = Mathf.Min(alto * 0.17f, 26f);
+            float y = -(alto * 0.5f) - lado * 0.85f;
+            float x = ancho * 0.26f;
+
+            m_FlechaAtras = CrearFlechaGuia(libro, "Guia_Atras", spriteFlechaAtras, "<",
+                                            new Vector2(-x, y), lado, font, Sz, V);
+            m_FlechaSig = CrearFlechaGuia(libro, "Guia_Siguiente", spriteFlechaSiguiente, ">",
+                                          new Vector2(x, y), lado, font, Sz, V);
+        }
+
+        RectTransform CrearFlechaGuia(RectTransform libro, string nombre, Sprite arte, string signo,
+                                      Vector2 pos, float lado,
+                                      Font font, System.Func<float, int> Sz, System.Func<float, float, Vector2> V)
+        {
+            var go = new GameObject(nombre, typeof(RectTransform));
+            go.layer = LayerMask.NameToLayer("UI");
+            go.transform.SetParent(libro, false);
+
+            var rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+
+            if (arte != null)
+            {
+                var img = go.AddComponent<Image>();
+                img.sprite = arte;
+                img.preserveAspect = true;
+                img.raycastTarget = false;
+                float asp = arte.rect.height > 0f ? arte.rect.width / arte.rect.height : 1f;
+                rt.sizeDelta = V(lado * asp, lado);
+            }
+            else
+            {
+                // Sin arte de flecha todavia: un signo dibujado con la fuente.
+                var txt = go.AddComponent<Text>();
+                txt.font = font;
+                txt.fontSize = Sz(lado * 0.8f);
+                txt.fontStyle = FontStyle.Bold;
+                txt.alignment = TextAnchor.MiddleCenter;
+                txt.text = signo;
+                txt.color = new Color(0.96f, 0.91f, 0.82f, 1f);
+                txt.raycastTarget = false;
+                rt.sizeDelta = V(lado, lado);
+            }
+
+            rt.anchoredPosition = V(pos.x, pos.y);
+            return rt;
+        }
+
+        /// <summary>Pone el dibujo de la pagina actual y decide que flechas se ven.</summary>
+        void MostrarPaginaGuia()
+        {
+            Sprite[] pags = PaginasGuia;
+            if (pags.Length == 0) return;
+
+            m_PaginaGuia = Mathf.Clamp(m_PaginaGuia, 0, pags.Length - 1);
+            if (m_GuidePagina != null && pags[m_PaginaGuia] != null)
+                m_GuidePagina.sprite = pags[m_PaginaGuia];
+
+            bool hayVarias = pags.Length > 1;
+            if (m_FlechaAtras != null)
+                m_FlechaAtras.gameObject.SetActive(hayVarias && m_PaginaGuia > 0);
+            if (m_FlechaSig != null)
+                m_FlechaSig.gameObject.SetActive(hayVarias && m_PaginaGuia < pags.Length - 1);
+
+            if (m_GuideHint != null)
+                m_GuideHint.text = (hayVarias && m_PaginaGuia < pags.Length - 1)
+                    ? "usa las flechas para ver mas  ·  click fuera para cerrar"
+                    : "ENTER, ESPACIO o click para continuar";
+        }
+
+        /// <summary>True si el click cayo en una flecha; entonces pasa pagina en vez de cerrar.</summary>
+        bool ClickEnFlecha(Vector2 pantalla)
+        {
+            if (m_FlechaSig != null && m_FlechaSig.gameObject.activeSelf &&
+                RectTransformUtility.RectangleContainsScreenPoint(m_FlechaSig, pantalla, CamaraDelCanvas))
+            {
+                m_PaginaGuia++;
+                MostrarPaginaGuia();
+                AudioDirector.Reproducir(Sonido.Boton);
+                return true;
+            }
+            if (m_FlechaAtras != null && m_FlechaAtras.gameObject.activeSelf &&
+                RectTransformUtility.RectangleContainsScreenPoint(m_FlechaAtras, pantalla, CamaraDelCanvas))
+            {
+                m_PaginaGuia--;
+                MostrarPaginaGuia();
+                AudioDirector.Reproducir(Sonido.Boton);
+                return true;
+            }
+            return false;
         }
 
         void HandleGuide()
@@ -493,7 +620,20 @@ namespace Chocoflan.KiraPotionQuest
                     m_GuideButtonRect, mouse.position.ReadValue(), null);
                 if (m_GuideButtonLabel != null && m_GuideButtonRect != null)
                     m_GuideButtonLabel.color = encima ? Color.white : new Color(0.25f, 0.12f, 0.35f, 1f);
-                if (mouse.leftButton.wasPressedThisFrame) close = true;
+                if (mouse.leftButton.wasPressedThisFrame)
+                {
+                    // Las flechas tienen prioridad: si el click cae en una, se
+                    // pasa de pagina y la guia NO se cierra.
+                    if (!ClickEnFlecha(mouse.position.ReadValue())) close = true;
+                }
+            }
+
+            // Con varias paginas, el teclado avanza antes de cerrar.
+            if (close && m_PaginaGuia < PaginasGuia.Length - 1)
+            {
+                m_PaginaGuia++;
+                MostrarPaginaGuia();
+                return;
             }
 
             if (close) CloseGuide();
@@ -845,16 +985,20 @@ namespace Chocoflan.KiraPotionQuest
             //
             // El ancho sale del PROPIO dibujo, no de un numero escrito aqui: si
             // Melanie reexporta el boton con otras proporciones, se ajusta solo.
-            float altoBoton = Mathf.Min(FranjaAlto - 4f, 20f);
+            float altoBoton = Mathf.Min(FranjaAlto - 4f, 15f);
             float aspectoBoton = 2.6f;
             if (spriteBotonMenu != null && spriteBotonMenu.rect.height > 0f)
                 aspectoBoton = spriteBotonMenu.rect.width / spriteBotonMenu.rect.height;
 
             Vector2 tamBoton = new Vector2(altoBoton * aspectoBoton, altoBoton);
 
+            // Se corre hacia fuera del marco, hacia el borde de la pantalla, en
+            // vez de quedar alineado con la esquina del tablero.
+            float derechaBoton = Mathf.Min(MarcoDer + 14f, 480f - 6f);
+
             var menuBtn = MakeImage(canvasGo.transform, "Btn_Menu",
                 new Vector2(0f, 1f), new Vector2(0f, 1f),
-                V(MarcoDer - tamBoton.x, -(FranjaAlto - altoBoton) * 0.5f), V(tamBoton.x, tamBoton.y));
+                V(derechaBoton - tamBoton.x, -(FranjaAlto - altoBoton) * 0.5f), V(tamBoton.x, tamBoton.y));
             m_MenuRect = menuBtn.rectTransform;
 
             if (spriteBotonMenu != null)
@@ -957,6 +1101,8 @@ namespace Chocoflan.KiraPotionQuest
                 guideBorder.color = Color.white;
                 guideBorder.raycastTarget = false;
                 guideBorder.rectTransform.sizeDelta = V(libroAncho, libroAlto);
+                m_GuidePagina = guideBorder;
+                CrearFlechasGuia(guideBorder.rectTransform, libroAncho, libroAlto, font, Sz, V);
 
                 var hint = MakeText(m_GuideRoot.transform, "Guia_Continuar", font, Sz(9), TextAnchor.MiddleCenter,
                     new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), V(0f, 6f), V(300f, 14f));

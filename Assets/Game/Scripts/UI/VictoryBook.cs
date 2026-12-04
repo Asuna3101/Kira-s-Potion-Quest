@@ -40,6 +40,24 @@ namespace Chocoflan.KiraPotionQuest
                  "No sale si el GameManager no tiene 'Escena Siguiente'.")]
         public Sprite botonNext;
 
+        [Header("Colocacion de los botones")]
+        [Tooltip("Encendido: cada boton se coloca donde estaba DIBUJADO en el lienzo " +
+                 "grande (sirve para el arte recortado del lienzo completo).\n\n" +
+                 "Apagado: se usan las posiciones de abajo. Hace falta para el arte " +
+                 "suelto y recortado, que no trae informacion de donde va.")]
+        public bool posicionDelDibujo = false;
+
+        [Tooltip("Sitio del boton MENU, en fraccion del cartel desde el centro. " +
+                 "X negativo = izquierda, Y negativo = abajo.")]
+        public Vector2 posicionMenu = new Vector2(-0.230f, -0.375f);
+
+        [Tooltip("Sitio del boton SIGUIENTE, en fraccion del cartel desde el centro.")]
+        public Vector2 posicionSiguiente = new Vector2(-0.230f, -0.255f);
+
+        [Tooltip("Alto de los botones, en fraccion del alto del cartel. El ancho sale del dibujo.")]
+        [Range(0.04f, 0.25f)]
+        public float altoBotones = 0.085f;
+
         [Header("Cartel de derrota (Level_lose)")]
         [Tooltip("Imagen completa que sale al perder. Vacio = el cartel de texto de siempre.")]
         public Sprite cartelDerrota;
@@ -273,16 +291,29 @@ namespace Chocoflan.KiraPotionQuest
             Rect rr = m_Raiz.rect;
             if (cr.width <= 0f || cr.height <= 0f) return;
             float s = Mathf.Min(rr.width / cr.width, rr.height / cr.height);
-            Poner(m_BtnMenu, botonMenu, cr, s);
-            Poner(m_BtnNext, botonNext, cr, s);
+            Poner(m_BtnMenu, botonMenu, cr, s, posicionMenu, rr);
+            Poner(m_BtnNext, botonNext, cr, s, posicionSiguiente, rr);
         }
 
-        static void Poner(RectTransform rt, Sprite sp, Rect cr, float s)
+        void Poner(RectTransform rt, Sprite sp, Rect cr, float s, Vector2 sitio, Rect rr)
         {
             if (rt == null || sp == null) return;
             Rect r = sp.rect;
-            rt.anchoredPosition = (r.center - cr.center) * s;
-            rt.sizeDelta = r.size * s;
+
+            if (posicionDelDibujo)
+            {
+                // Arte recortado del lienzo completo: ya sabe donde va.
+                rt.anchoredPosition = (r.center - cr.center) * s;
+                rt.sizeDelta = r.size * s;
+                return;
+            }
+
+            // Arte suelto: va donde digan las posiciones del Inspector, con el
+            // alto que se pida y el ancho sacado de la proporcion del dibujo.
+            float alto = rr.height * altoBotones;
+            float aspecto = r.height > 0f ? r.width / r.height : 2.8f;
+            rt.sizeDelta = new Vector2(alto * aspecto, alto);
+            rt.anchoredPosition = new Vector2(sitio.x * rr.width, sitio.y * rr.height);
         }
 
         bool HaySiguiente => m_Juego != null && !string.IsNullOrEmpty(m_Juego.SiguienteNivel);

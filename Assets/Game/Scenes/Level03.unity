@@ -784,8 +784,12 @@ MonoBehaviour:
   libroLetras: {fileID: 0}
   soloImagenCompleta: 1
   entradaCartel: 0.35
-  botonMenu: {fileID: 700734071883827773, guid: 177d0f1e57abb264a8d7e15aca034b33, type: 3}
-  botonNext: {fileID: 7657008966190279101, guid: 83546cf65aa0c63498e62fdcad951ac5, type: 3}
+  botonMenu: {fileID: 21300000, guid: e5c38a71b04d26f9ac17e3058b249d1c, type: 3}
+  botonNext: {fileID: 21300000, guid: d7b4e1092f6a45c38e07b2513da9c64f, type: 3}
+  posicionDelDibujo: 0
+  posicionMenu: {x: -0.230, y: -0.375}
+  posicionSiguiente: {x: -0.230, y: -0.255}
+  altoBotones: 0.085
   cartelDerrota: {fileID: 2932036982813213105, guid: 3cbf019ad8dbecb4ba97d537edd4c21d, type: 3}
   pergaminoCerrado: {fileID: -2926040966945750165, guid: ab506e772534ab341b774c452e37602b, type: 3}
   escalaVictoria: 0.65
@@ -816,10 +820,15 @@ MonoBehaviour:
   referenceWidth: 1920
   referenceHeight: 1080
   mostrarTitulo: 0
-  spriteBotonMenu: {fileID: 700734071883827773, guid: 177d0f1e57abb264a8d7e15aca034b33, type: 3}
+  spriteBotonMenu: {fileID: 21300000, guid: e5c38a71b04d26f9ac17e3058b249d1c, type: 3}
   escenaDelMenu: LevelSelect
   spriteBotonAyuda: {fileID: 21300000, guid: 46c31c5f350614d13aa0ab7e1715ef6b, type: 3}
-  spriteGuia: {fileID: -994983170010146492, guid: 697990156b7f5744ab82c342fb7e2610, type: 3}
+  spriteGuia: {fileID: 21300000, guid: c58a0e93d27b41f6a9e3704b1d86f2ac, type: 3}
+  paginasGuia:
+  - {fileID: 21300000, guid: c58a0e93d27b41f6a9e3704b1d86f2ac, type: 3}
+  - {fileID: -994983170010146492, guid: 697990156b7f5744ab82c342fb7e2610, type: 3}
+  spriteFlechaSiguiente: {fileID: 21300000, guid: d7b4e1092f6a45c38e07b2513da9c64f, type: 3}
+  spriteFlechaAtras: {fileID: 21300000, guid: 3eff00414f3b944cf94d22f123d3f2b1, type: 3}
   alturaGuia: 170
   spriteLibroCerrado: {fileID: 21300000, guid: 73f9aad85e297ef43b29a9507014991f, type: 3}
   entradaLibroCerrado: 0.25
@@ -922,16 +931,16 @@ MonoBehaviour:
     shelf: {fileID: 21300000, guid: ebbd64c2c87ac1877b11ab5091682565, type: 3}
     gate: {fileID: 21300000, guid: 1531a5f48dac689bbdc24002b265d594, type: 3}
     spikes: {fileID: 21300000, guid: 582371ca897a303c35236b07c5a73d31, type: 3}
-    fire: {fileID: 21300000, guid: fec910522e32b9ed78f7f1a958cc5ad7, type: 3}
+    fire: {fileID: 0}
     airCurrent: {fileID: 21300000, guid: 352f4b03c8df768abfc45307cabb2947, type: 3}
     portalA: {fileID: 21300000, guid: 698b1178575565f0b1ef2d2b6e7233af, type: 3}
     portalB: {fileID: 21300000, guid: 26b51534926dc8367530a9a9c0fef290, type: 3}
     button: {fileID: 21300000, guid: 4ab2d3b92e3fac8fed4f39153027b2f9, type: 3}
     lever: {fileID: 21300000, guid: 7911b3c0a4261bc429b6f4fc76c7a4f9, type: 3}
-    cauldron: {fileID: 21300000, guid: c54e8349c3ac7fe647e443eae040eee8, type: 3}
-    ingredientEgg: {fileID: 21300000, guid: 533801ddbd8034eaf51f5b03ca98f2a9, type: 3}
-    ingredientMushroom: {fileID: 21300000, guid: bbce22c23ea530e98b5eb25dab2b7572, type: 3}
-    kira: {fileID: 21300000, guid: c150d4e9278799999b84f16bd2f157bf, type: 3}
+    cauldron: {fileID: 0}
+    ingredientEgg: {fileID: 0}
+    ingredientMushroom: {fileID: 0}
+    kira: {fileID: 0}
     kiraHappy: {fileID: -607164113462501269, guid: 1bd96b68463d94f0f8268746fbe054fd, type: 3}
     kiraSad: {fileID: -967893851632489434, guid: 6e6d56573c48c4ff7b896343eab93ee6, type: 3}
     kiraNoMana: {fileID: -1358149715297496961, guid: 93b0dabc4d3b348a985199fc4b22c696, type: 3}
