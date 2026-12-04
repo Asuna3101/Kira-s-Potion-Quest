@@ -3,7 +3,8 @@ using UnityEngine;
 namespace Chocoflan.KiraPotionQuest
 {
     /// <summary>
-    /// La varita de Kira apunta al ingrediente mientras se levita.
+    /// La varita de Kira apunta al ingrediente mientras se levita o mientras vuela
+    /// despues de un lanzamiento.
     ///
     /// El sprite Kira_varita es solo el palo con el brillo en la punta. Gira
     /// alrededor del MANGO (donde lo sostiene Kira), no alrededor de su centro,
@@ -25,8 +26,21 @@ namespace Chocoflan.KiraPotionQuest
         [Tooltip("Giro maximo respecto a la posicion de reposo (grados).")]
         public float maxDeflection = 70f;
 
+        [Tooltip("Velocidad maxima de giro de la varita (grados por segundo). Evita giros bruscos.")]
+        public float velocidadMaximaGiro = 540f;
+
         [Tooltip("Segundos que sigue apuntando despues de soltar ESPACIO (mientras el ingrediente cae).")]
         public float returnDelay = 0.3f;
+
+        [Header("Ingrediente lanzado")]
+        [Tooltip("Tambien sigue al ingrediente LANZADO mientras vuela (hasta que cae, choca o se rompe).")]
+        public bool seguirLanzamientos = true;
+
+        [Tooltip("Por debajo de esta velocidad (u/s) se considera que el ingrediente ya se detuvo.")]
+        public float velocidadMinimaVuelo = 0.8f;
+
+        [Tooltip("Segundos tras lanzar en que se ignoran los contactos (aun roza el suelo del que sale).")]
+        public float graciaLanzamiento = 0.2f;
 
         [Header("Reposo")]
         public float idleSwayDegrees = 1.5f;
@@ -59,6 +73,12 @@ namespace Chocoflan.KiraPotionQuest
         float m_SparkTimer;
 
         LevitationController m_Levitation;
+        ThrowController m_Throw;
+        Ingredient m_Flight;                 // ingrediente lanzado que sigue en el aire
+        int m_ThrowsSeen;
+        float m_FlightTime;
+        float m_LowSpeedTime;
+        readonly ContactPoint2D[] m_Contacts = new ContactPoint2D[4];
 
         void Awake()
         {
@@ -77,19 +97,74 @@ namespace Chocoflan.KiraPotionQuest
             m_RestCenter = transform.position;
         }
 
+        /// <summary>
+        /// Lleva la cuenta del ingrediente lanzado: arranca cuando ThrowController lanza uno
+        /// y termina cuando se detiene, aterriza o choca, se rompe, se entrega o se pone a levitar
+        /// (entonces lo toma el seguimiento de levitacion). No toca la fisica del ingrediente.
+        /// </summary>
+        void UpdateFlight()
+        {
+            if (!seguirLanzamientos || m_Throw == null)
+            {
+                m_Flight = null;
+                return;
+            }
+
+            if (m_Throw.ThrowCount != m_ThrowsSeen)
+            {
+                m_ThrowsSeen = m_Throw.ThrowCount;
+                m_Flight = m_Throw.LastThrown;
+                m_FlightTime = 0f;
+                m_LowSpeedTime = 0f;
+            }
+
+            if (m_Flight == null) return;
+
+            m_FlightTime += Time.deltaTime;
+            Rigidbody2D rb = m_Flight.Body;
+            bool over = m_Flight.IsBroken || m_Flight.IsDelivered || m_Flight.IsLevitating || rb == null;
+
+            if (!over)
+            {
+                // Se detuvo: velocidad baja de forma sostenida.
+                if (rb.linearVelocity.sqrMagnitude < velocidadMinimaVuelo * velocidadMinimaVuelo)
+                {
+                    m_LowSpeedTime += Time.deltaTime;
+                    if (m_LowSpeedTime > 0.15f) over = true;
+                }
+                else m_LowSpeedTime = 0f;
+            }
+
+            // Choco o aterrizo (los triggers como corrientes de aire o botones no cuentan).
+            if (!over && m_FlightTime > graciaLanzamiento && rb.GetContacts(m_Contacts) > 0)
+                over = true;
+
+            if (over) m_Flight = null;
+        }
+
         void LateUpdate()
         {
             if (m_Levitation == null && GameManager.Instance != null)
                 m_Levitation = GameManager.Instance.GetComponent<LevitationController>();
+            if (m_Throw == null && GameManager.Instance != null)
+                m_Throw = GameManager.Instance.GetComponent<ThrowController>();
+
+            UpdateFlight();
 
             Vector3 handleWorld = m_RestCenter + (Vector3)m_HandleOffset;
 
             // --- a donde quiere apuntar
             bool tracking = false;
             float target = m_LastTarget;
+            Ingredient followed = null;
             if (m_Levitation != null && m_Levitation.IsLevitating && m_Levitation.Selected != null)
+                followed = m_Levitation.Selected;      // levitando: manda la levitacion
+            else if (m_Flight != null)
+                followed = m_Flight;                   // lanzado: lo sigue mientras vuela
+
+            if (followed != null)
             {
-                Vector2 toIngredient = (Vector2)m_Levitation.Selected.transform.position - (Vector2)handleWorld;
+                Vector2 toIngredient = (Vector2)followed.transform.position - (Vector2)handleWorld;
                 if (toIngredient.sqrMagnitude > 0.0001f)
                 {
                     float desired = Mathf.Atan2(toIngredient.y, toIngredient.x) * Mathf.Rad2Deg;
@@ -109,7 +184,8 @@ namespace Chocoflan.KiraPotionQuest
                 m_LastTarget = target;
             }
 
-            m_Angle = Mathf.SmoothDampAngle(m_Angle, target, ref m_AngleVelocity, Mathf.Max(0.01f, smoothTime));
+            m_Angle = Mathf.SmoothDampAngle(m_Angle, target, ref m_AngleVelocity,
+                Mathf.Max(0.01f, smoothTime), Mathf.Max(30f, velocidadMaximaGiro));
 
             // --- aplicar: gira alrededor del mango
             Quaternion rotation = Quaternion.Euler(0f, 0f, m_Angle);

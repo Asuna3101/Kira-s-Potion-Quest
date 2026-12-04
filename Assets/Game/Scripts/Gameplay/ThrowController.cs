@@ -63,6 +63,13 @@ namespace Chocoflan.KiraPotionQuest
 
         bool Enabled => GameManager.Instance == null || GameManager.Instance.enableThrow;
 
+        /// <summary>
+        /// Ultimo ingrediente lanzado y cuantos lanzamientos van. Solo lectura: lo usa la
+        /// varita de Kira (WandFollower) para seguir al ingrediente mientras vuela.
+        /// </summary>
+        public Ingredient LastThrown { get; private set; }
+        public int ThrowCount { get; private set; }
+
         void Awake()
         {
             m_Levitation = GetComponent<LevitationController>();
@@ -172,6 +179,8 @@ namespace Chocoflan.KiraPotionQuest
                     {
                         m_Aiming.EndLevitate();
                         rb.linearVelocity = launchVelocity;
+                        LastThrown = m_Aiming;
+                        ThrowCount++;
                         AudioDirector.Reproducir(Sonido.Lanzar);
                     }
                 }

@@ -40,23 +40,16 @@ namespace Chocoflan.KiraPotionQuest
                  "No sale si el GameManager no tiene 'Escena Siguiente'.")]
         public Sprite botonNext;
 
-        [Header("Colocacion de los botones")]
-        [Tooltip("Encendido: cada boton se coloca donde estaba DIBUJADO en el lienzo " +
-                 "grande (sirve para el arte recortado del lienzo completo).\n\n" +
-                 "Apagado: se usan las posiciones de abajo. Hace falta para el arte " +
-                 "suelto y recortado, que no trae informacion de donde va.")]
-        public bool posicionDelDibujo = false;
+        [Header("Posicion de los botones (pagina izquierda del libro)")]
+        [Tooltip("Centro del boton MENU en el lienzo original del cartel (3840 x 2160): X desde la " +
+                 "izquierda, Y desde ABAJO. Es el mismo para todos los niveles.")]
+        public Vector2 posicionBotonMenu = new Vector2(806f, 604.5f);
 
-        [Tooltip("Sitio del boton MENU, en fraccion del cartel desde el centro. " +
-                 "X negativo = izquierda, Y negativo = abajo.")]
-        public Vector2 posicionMenu = new Vector2(-0.230f, -0.375f);
+        [Tooltip("Centro del boton NEXT en ese mismo lienzo.")]
+        public Vector2 posicionBotonNext = new Vector2(1481f, 607.5f);
 
-        [Tooltip("Sitio del boton SIGUIENTE, en fraccion del cartel desde el centro.")]
-        public Vector2 posicionSiguiente = new Vector2(-0.230f, -0.255f);
-
-        [Tooltip("Alto de los botones, en fraccion del alto del cartel. El ancho sale del dibujo.")]
-        [Range(0.04f, 0.25f)]
-        public float altoBotones = 0.085f;
+        [Tooltip("Ancho de cada boton en ese mismo lienzo (el alto sale de la proporcion del dibujo).")]
+        public float anchoBotonesCartel = 496f;
 
         [Header("Cartel de derrota (Level_lose)")]
         [Tooltip("Imagen completa que sale al perder. Vacio = el cartel de texto de siempre.")]
@@ -90,6 +83,22 @@ namespace Chocoflan.KiraPotionQuest
 
         bool ModoCartel => soloImagenCompleta && libroAbierto != null;
 
+        [Header("Victoria: libro cerrado -> abierto (segundos)")]
+        [Tooltip("El libro CERRADO (campo 'Libro Cerrado', sprite 'Libro') aparece primero. " +
+                 "Despues se abre y deja ver el cartel de WIN. Sin 'Libro Cerrado' el cartel entra directo.")]
+        public float entradaLibroWin = 0.25f;
+
+        [Tooltip("Cuanto se queda cerrado antes de abrirse.")]
+        public float pausaLibroWin = 0.25f;
+
+        [Tooltip("Lo que tarda en abrirse.")]
+        public float aperturaLibroWin = 0.4f;
+
+        [Tooltip("Alto del libro cerrado respecto al alto del cartel de WIN.")]
+        [Range(0.3f, 1.2f)] public float altoLibroCerradoWin = 0.85f;
+
+        bool LibroCerradoWin => ModoCartel && libroCerrado != null;
+
         [Header("Tamano")]
         [Tooltip("Ancho del libro abierto en pixeles de canvas. Lo demas se calcula a partir de este.")]
         public float anchoLibro = 1400f;
@@ -111,7 +120,9 @@ namespace Chocoflan.KiraPotionQuest
         public float aparicionLetras = 0.40f;
 
         /// <summary>Lo que dura la animacion entera, para que el nivel no avance antes.</summary>
-        public float DuracionTotal => ModoCartel ? entradaCartel : entrada + pausaCerrado + apertura + aparicionLetras;
+        public float DuracionTotal => ModoCartel ? DuracionCartel : entrada + pausaCerrado + apertura + aparicionLetras;
+
+        float DuracionCartel => LibroCerradoWin ? entradaLibroWin + pausaLibroWin + aperturaLibroWin : entradaCartel;
 
         [Header("Pie")]
         [Tooltip("Texto pequeno bajo el libro. Vacio = no se muestra.")]
@@ -148,6 +159,9 @@ namespace Chocoflan.KiraPotionQuest
         GameManager m_Juego;
         HudController m_Hud;
         bool m_ClickSuelto;
+
+        RectTransform m_WinCerrado;
+        CanvasGroup m_WinCerradoGrupo;
 
         RectTransform m_Derrota;
         CanvasGroup m_DerrotaGrupo;
@@ -218,8 +232,31 @@ namespace Chocoflan.KiraPotionQuest
 
                 // Botones: estan dibujados en el mismo lienzo (3840 x 2160) que el
                 // cartel, asi que se colocan por el recuadro de su sprite.
+                // Los botones salen SIEMPRE de Assets/Resources/BotonesCartel: asi tienen el mismo
+                // diseno en todos los niveles, sin importar lo que tenga asignado cada escena.
+                var spMenu = Resources.Load<Sprite>("BotonesCartel/Boton_menu");
+                var spNext = Resources.Load<Sprite>("BotonesCartel/Boton_next");
+                if (spMenu != null) botonMenu = spMenu;
+                if (spNext != null) botonNext = spNext;
+
                 m_BtnMenu = CrearBoton(m_Raiz, "Boton_Menu", botonMenu);
                 m_BtnNext = CrearBoton(m_Raiz, "Boton_Next", botonNext);
+
+                // El libro CERRADO va encima del cartel: sale primero y luego se abre.
+                if (libroCerrado != null)
+                {
+                    var wc = NuevoUI(canvas, "Libro_Cerrado_Victoria");
+                    m_WinCerrado = wc.GetComponent<RectTransform>();
+                    AjustarCentrado(m_WinCerrado, libroCerrado, altoCanvas * escalaVictoria * altoLibroCerradoWin);
+                    var wimg = wc.AddComponent<Image>();
+                    wimg.sprite = libroCerrado;
+                    wimg.preserveAspect = true;
+                    wimg.raycastTarget = false;
+                    m_WinCerradoGrupo = wc.AddComponent<CanvasGroup>();
+                    m_WinCerradoGrupo.interactable = false;
+                    m_WinCerradoGrupo.blocksRaycasts = false;
+                    wc.SetActive(false);
+                }
 
                 cartelRaiz.SetActive(false);
                 return;
@@ -291,36 +328,30 @@ namespace Chocoflan.KiraPotionQuest
             Rect rr = m_Raiz.rect;
             if (cr.width <= 0f || cr.height <= 0f) return;
             float s = Mathf.Min(rr.width / cr.width, rr.height / cr.height);
-            Poner(m_BtnMenu, botonMenu, cr, s, posicionMenu, rr);
-            Poner(m_BtnNext, botonNext, cr, s, posicionSiguiente, rr);
+
+            // Las posiciones estan medidas en el PNG original (3840 de ancho), pero Unity
+            // puede importarlo mas chico (Max Size 2048): el sprite.rect viene en esos pixeles
+            // reducidos. 'f' pasa de pixeles del PNG original a pixeles del sprite importado.
+            float f = libroAbierto.texture != null ? libroAbierto.texture.width / 3840f : 1f;
+            Poner(m_BtnMenu, botonMenu, cr, s, f, posicionBotonMenu);
+            Poner(m_BtnNext, botonNext, cr, s, f, posicionBotonNext);
         }
 
-        void Poner(RectTransform rt, Sprite sp, Rect cr, float s, Vector2 sitio, Rect rr)
+        // La posicion y el tamano NO dependen del recorte del sprite del boton: salen de
+        // los valores fijos de arriba, asi los botones quedan iguales en todos los niveles.
+        void Poner(RectTransform rt, Sprite sp, Rect cr, float s, float f, Vector2 centro)
         {
-            if (rt == null || sp == null) return;
-            Rect r = sp.rect;
-
-            if (posicionDelDibujo)
-            {
-                // Arte recortado del lienzo completo: ya sabe donde va.
-                rt.anchoredPosition = (r.center - cr.center) * s;
-                rt.sizeDelta = r.size * s;
-                return;
-            }
-
-            // Arte suelto: va donde digan las posiciones del Inspector, con el
-            // alto que se pida y el ancho sacado de la proporcion del dibujo.
-            float alto = rr.height * altoBotones;
-            float aspecto = r.height > 0f ? r.width / r.height : 2.8f;
-            rt.sizeDelta = new Vector2(alto * aspecto, alto);
-            rt.anchoredPosition = new Vector2(sitio.x * rr.width, sitio.y * rr.height);
+            if (rt == null || sp == null || sp.rect.width <= 0f) return;
+            float alto = anchoBotonesCartel * sp.rect.height / sp.rect.width;
+            rt.anchoredPosition = (centro * f - cr.center) * s;
+            rt.sizeDelta = new Vector2(anchoBotonesCartel, alto) * (f * s);
         }
 
         bool HaySiguiente => m_Juego != null && !string.IsNullOrEmpty(m_Juego.SiguienteNivel);
 
         void ManejarBotones()
         {
-            if (!ModoCartel || m_T < entradaCartel) return;
+            if (!ModoCartel || m_T < DuracionCartel) return;
 
             var mouse = Mouse.current;
             if (mouse == null) return;
@@ -364,6 +395,7 @@ namespace Chocoflan.KiraPotionQuest
             if (m_BtnNext != null) m_BtnNext.localScale = Vector3.one;
             m_T = 0f;
             m_Raiz.gameObject.SetActive(true);
+            if (m_WinCerrado != null) m_WinCerrado.gameObject.SetActive(true);
             Aplicar();
         }
 
@@ -371,6 +403,7 @@ namespace Chocoflan.KiraPotionQuest
         {
             m_T = -1f;
             if (m_Raiz != null) m_Raiz.gameObject.SetActive(false);
+            if (m_WinCerrado != null) m_WinCerrado.gameObject.SetActive(false);
             OcultarDerrota();
         }
 
@@ -451,6 +484,26 @@ namespace Chocoflan.KiraPotionQuest
         void Aplicar()
         {
             float t = m_T;
+
+            if (ModoCartel && m_WinCerrado != null)
+            {
+                // 1) el libro cerrado aparece y se queda un momento, 2) se abre y deja ver el cartel.
+                float e0 = entradaLibroWin <= 0f ? 1f : Mathf.Clamp01(t / entradaLibroWin);
+                float u0 = e0 - 1f;
+                float escC = Mathf.LerpUnclamped(0.6f, 1f, 1f + 2.70158f * u0 * u0 * u0 + 1.70158f * u0 * u0);
+
+                float inicio = entradaLibroWin + pausaLibroWin;
+                float a0 = aperturaLibroWin <= 0f ? (t >= inicio ? 1f : 0f) : Mathf.Clamp01((t - inicio) / aperturaLibroWin);
+                float sa = a0 * a0 * (3f - 2f * a0);
+
+                if (m_WinCerradoGrupo != null) m_WinCerradoGrupo.alpha = e0 * (1f - sa);
+                m_WinCerrado.localScale = new Vector3(escC * (1f - 0.35f * sa), escC, 1f);
+
+                if (m_LibroGrupo != null) m_LibroGrupo.alpha = sa;
+                if (m_Raiz != null)
+                    m_Raiz.localScale = new Vector3(Mathf.Lerp(0.35f, 1f, sa), Mathf.Lerp(0.92f, 1f, sa), 1f);
+                return;
+            }
 
             if (ModoCartel)
             {
