@@ -831,7 +831,7 @@ MonoBehaviour:
   quemar: {fileID: 8300000, guid: 9de9c3de29c833a40b1dc71143bed74f, type: 3}
   caldero: {fileID: 8300000, guid: c36160f346f0e1248a25a9591e963c9e, type: 3}
   ganar: {fileID: 8300000, guid: 3679a3818be68fe418ae901763de80dd, type: 3}
-  perder: {fileID: 8300000, guid: d6ba885340bdebf4f93a995c4b9df0e6, type: 3}
+  perder: {fileID: 8300000, guid: 87b8357be1d6c23438b1a9b19ca7add3, type: 3}
   boton: {fileID: 8300000, guid: 949c805bc996e71418600e18e448533d, type: 3}
   lanzar: {fileID: 8300000, guid: 220f745b030ab7441964e2d8f562c516, type: 3}
   empezarNivel: {fileID: 8300000, guid: ea3a0d0a39e5e11488a441bd1a63f97c, type: 3}

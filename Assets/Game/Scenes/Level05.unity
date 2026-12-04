@@ -6447,7 +6447,7 @@ MonoBehaviour:
   spriteGuia: {fileID: 3446899826229043174, guid: dc9f2061d3241f543b4f6edd5e23185e, type: 3}
   paginasGuia:
   - {fileID: 21300000, guid: c58a0e93d27b41f6a9e3704b1d86f2ac, type: 3}
-  - {fileID: -994983170010146492, guid: 697990156b7f5744ab82c342fb7e2610, type: 3}
+  - {fileID: 3446899826229043174, guid: dc9f2061d3241f543b4f6edd5e23185e, type: 3}
   spriteFlechaSiguiente: {fileID: 21300000, guid: d7b4e1092f6a45c38e07b2513da9c64f, type: 3}
   spriteFlechaAtras: {fileID: 21300000, guid: 3eff00414f3b944cf94d22f123d3f2b1, type: 3}
   alturaGuia: 170
