@@ -51,6 +51,17 @@ namespace Chocoflan.KiraPotionQuest
         [Range(0f, 0.5f)]
         public float umbralRecuperado = 0.12f;
 
+        [Header("Encaje en pantalla")]
+        [Tooltip("Pega la barra al borde izquierdo de lo que REALMENTE ve la camara.\n\n" +
+                 "El nivel esta disenado en 16:9, pero una pantalla mas estrecha " +
+                 "(un portatil 16:10, por ejemplo) ve menos ancho y recorta los " +
+                 "lados. Con esto la barra se mete hacia dentro lo justo para " +
+                 "verse entera, en cualquier proporcion.")]
+        public bool encajarEnPantalla = true;
+
+        [Tooltip("Hueco entre el borde de la pantalla y la barra, en unidades.")]
+        public float margenBorde = 0.15f;
+
         [Header("Suavizado")]
         [Tooltip("Velocidad con la que la barra persigue el valor real. 0 = instantaneo.")]
         public float suavizado = 12f;
@@ -73,8 +84,13 @@ namespace Chocoflan.KiraPotionQuest
 
         public bool Agotada => m_Agotada;
 
+        float m_AspectoVisto = -1f;
+
         void Start()
         {
+            // Se coloca ANTES de Preparar(): ahi se memoriza donde esta la base
+            // del relleno, asi que moverla despues descuadraria el recorte.
+            Encajar();
             Preparar();
             m_Mostrado = ManaActual();
             Aplicar(true);
@@ -92,10 +108,23 @@ namespace Chocoflan.KiraPotionQuest
             var mascaraVieja = transform.Find("Mascara_Relleno_Mana");
             if (mascaraVieja != null) Destroy(mascaraVieja.gameObject);
 
-            m_Original = relleno.sprite;
-            m_Textura = m_Original.texture;
-            m_RectOriginal = m_Original.rect;
-            m_Ppu = m_Original.pixelsPerUnit;
+            // La PRIMERA vez se memoriza el dibujo completo. En las siguientes
+            // (al cambiar la proporcion de pantalla) NO se vuelve a leer del
+            // renderer: ahi ya hay un recorte, y tomarlo como original iria
+            // encogiendo la barra un poco mas en cada reajuste.
+            if (m_Original == null)
+            {
+                m_Original = relleno.sprite;
+                m_Textura = m_Original.texture;
+                m_RectOriginal = m_Original.rect;
+                m_Ppu = m_Original.pixelsPerUnit;
+            }
+            else
+            {
+                // Se repone el dibujo entero para medir bien la base.
+                relleno.sprite = m_Original;
+                m_PasoActual = -1;
+            }
 
             // La base: borde inferior del dibujo tal como esta colocado ahora.
             Bounds b = relleno.bounds;
@@ -108,8 +137,41 @@ namespace Chocoflan.KiraPotionQuest
             if (m_Recorte != null) Destroy(m_Recorte);
         }
 
+        /// <summary>
+        /// Mete la barra dentro de lo que ve la camara. Solo la mueve si se sale:
+        /// en 16:9 o mas ancho se queda donde la dejo el equipo en la escena.
+        /// </summary>
+        void Encajar()
+        {
+            if (!encajarEnPantalla || marco == null) return;
+
+            Camera cam = Camera.main != null ? Camera.main : FindFirstObjectByType<Camera>();
+            if (cam == null || !cam.orthographic) return;
+
+            m_AspectoVisto = cam.aspect;
+
+            float medioAncho = cam.orthographicSize * cam.aspect;
+            float bordeIzq = cam.transform.position.x - medioAncho + margenBorde;
+
+            float izquierdaBarra = marco.bounds.min.x;
+            float fuera = bordeIzq - izquierdaBarra;
+            if (fuera <= 0f) return;        // ya cabe: no se toca
+
+            transform.position += new Vector3(fuera, 0f, 0f);
+        }
+
         void Update()
         {
+            // Si cambia la proporcion (pantalla completa, ventana redimensionada),
+            // se vuelve a encajar y se recalcula la base del relleno.
+            Camera cam = Camera.main;
+            if (encajarEnPantalla && cam != null &&
+                !Mathf.Approximately(cam.aspect, m_AspectoVisto))
+            {
+                Encajar();
+                Preparar();
+            }
+
             float objetivo = ManaActual();
 
             // Histeresis: se agota al bajar del umbral y solo se "cura" al pasar el

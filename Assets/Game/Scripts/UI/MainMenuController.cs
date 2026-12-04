@@ -21,6 +21,14 @@ namespace Chocoflan.KiraPotionQuest
         public Sprite botonPlay;        // Boton_play.PNG
         public Sprite botonCreditos;    // Boton_créditos.PNG
         public Sprite botonSettings;    // Boton_settings.PNG
+
+        [Tooltip("Pergamino con los creditos ya escritos (Sprites/CREDITOS.PNG). " +
+                 "Si esta puesto, sustituye al panel de texto dibujado por codigo.")]
+        public Sprite creditos;
+
+        [Tooltip("Boton para cerrar el pergamino (Sprites/UI/boton_volver.png). " +
+                 "Vacio = un boton de texto.")]
+        public Sprite botonVolver;
     }
 
     /// <summary>
@@ -470,7 +478,7 @@ namespace Chocoflan.KiraPotionQuest
         }
 
         void CrearBoton(Transform parent, string nombre, Sprite sprite, string etiqueta,
-                        Vector2 pos, Action onClick)
+                        Vector2 pos, Action onClick, bool esDePanel = false)
         {
             var img = NuevaImagen(parent, nombre, sprite);
             Colocar(img.rectTransform, pos, BotonSize);
@@ -487,7 +495,11 @@ namespace Chocoflan.KiraPotionQuest
                 rect = img.rectTransform,
                 image = img,
                 onClick = onClick,
-                baseScale = img.rectTransform.localScale
+                baseScale = img.rectTransform.localScale,
+                // Con un panel abierto solo responden los botones del panel. Sin
+                // esto, el boton de cerrar los creditos quedaba muerto: se veia
+                // pero el Update lo ignoraba por estar el panel abierto.
+                esDePanel = esDePanel
             });
         }
 
@@ -510,6 +522,10 @@ namespace Chocoflan.KiraPotionQuest
 
         RectTransform ConstruirCreditos(Transform parent)
         {
+            // Con el arte de Melanie el pergamino ya trae los nombres escritos:
+            // se muestra la imagen entera y no se dibuja nada por codigo encima.
+            if (art != null && art.creditos != null) return ConstruirCreditosArte(parent);
+
             // Tarjeta 980 x 760. La barra de titulo ocupa 76 arriba y el "Cuerpo"
             // queda desplazado 33 px hacia abajo respecto al centro de la tarjeta:
             // por eso las Y de aqui llevan ese +33 ya incorporado.
@@ -538,6 +554,51 @@ namespace Chocoflan.KiraPotionQuest
 
             BotonTexto(raiz, "Volver", new Vector2(0f, -300f), CerrarPaneles, new Vector2(260f, 72f));
             return raiz.GetComponent<RectTransform>();
+        }
+
+        /// <summary>Creditos con el pergamino dibujado, sin texto de codigo.</summary>
+        RectTransform ConstruirCreditosArte(Transform parent)
+        {
+            Rect r = art.creditos.rect;
+            float aspecto = r.height > 0f ? r.width / r.height : 1.6f;
+
+            float ancho = Mathf.Min(1280f, canvasWidth * 0.72f);
+            float alto = ancho / aspecto;
+            if (alto > canvasHeight * 0.78f)
+            {
+                alto = canvasHeight * 0.78f;
+                ancho = alto * aspecto;
+            }
+
+            var raiz = NuevoUI(parent, "Panel_Creditos");
+            var rt = raiz.GetComponent<RectTransform>();
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.sizeDelta = new Vector2(ancho, alto);
+            rt.anchoredPosition = new Vector2(0f, 30f);
+
+            var img = raiz.AddComponent<Image>();
+            img.sprite = art.creditos;
+            img.preserveAspect = true;
+            img.raycastTarget = false;
+
+            // El boton de cerrar va DEBAJO del pergamino, para no tapar los nombres.
+            float yBoton = -alto * 0.5f - 52f;
+            if (art.botonVolver != null)
+            {
+                Rect rb = art.botonVolver.rect;
+                float aspBoton = rb.height > 0f ? rb.width / rb.height : 2.8f;
+                CrearBoton(raiz.transform, "Boton_Volver", art.botonVolver, "volver",
+                           new Vector2(0f, yBoton), CerrarPaneles, true);
+                var b = raiz.transform.Find("Boton_Volver") as RectTransform;
+                if (b != null) b.sizeDelta = new Vector2(96f * aspBoton, 96f);
+            }
+            else
+            {
+                BotonTexto(raiz, "Volver", new Vector2(0f, yBoton), CerrarPaneles,
+                           new Vector2(260f, 72f));
+            }
+
+            return rt;
         }
 
         RectTransform ConstruirAjustes(Transform parent)
